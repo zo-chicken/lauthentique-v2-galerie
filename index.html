@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <meta name="robots" content="noindex, nofollow">
+<style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
 <title>L'Authentique Galerie</title>
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -53,8 +53,11 @@ p{margin:0}
 .nav a:hover{border-bottom-color:var(--taupe)}
 .hdr-act{display:flex;gap:10px;align-items:center}
 .hdr .btn{min-height:40px;padding:0 18px;font-size:.72rem}
-.cartbtn{background:none;border:1px solid var(--line);min-height:40px;padding:0 14px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer;white-space:nowrap}
-.cartbtn b{font-weight:500;color:var(--taupe-fonce)}
+/* Bouton d'appel du header : libellé selon la largeur */
+.hdr-call{white-space:nowrap}
+.hdr-call .lab-md,.hdr-call .lab-sm{display:none}
+@media (max-width:1199px){.hdr-call .lab-lg{display:none}.hdr-call .lab-md{display:inline}}
+@media (max-width:900px){.hdr-call .lab-md{display:none}.hdr-call .lab-sm{display:inline}}
 .burger{display:none;background:none;border:1px solid var(--line);min-height:40px;padding:0 14px;font-size:.72rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
 @media (max-width:900px){
   .hdr .wrap{gap:10px}
@@ -63,36 +66,32 @@ p{margin:0}
   .nav a{padding-block:14px;border-bottom:1px solid var(--line);font-size:.8rem}
   .hdr-act{margin-left:auto}
   .burger{display:inline-block}
-  .hdr-act .btn{display:none}
+  .hdr .hdr-act .btn{min-height:36px;padding:0 12px;font-size:.66rem;letter-spacing:.16em}
 }
-@media (max-width:400px){.hdr-act{gap:8px}.logo{font-size:.8rem;letter-spacing:.14em}.cartbtn,.burger{padding:0 8px;letter-spacing:.08em;font-size:.66rem}}
+@media (max-width:400px){.hdr-act{gap:8px}.logo{font-size:.8rem;letter-spacing:.14em}.burger{padding:0 8px;letter-spacing:.08em;font-size:.66rem}.hdr .hdr-act .btn{padding:0 10px;letter-spacing:.1em}}
+@media (max-width:340px){.logo{font-size:.74rem;letter-spacing:.1em}}
 
 /* Header transparent par-dessus le hero, opaque après défilement */
 .hdr{transition:background-color .35s ease,border-color .35s ease}
-.hdr .logo,.hdr .nav a,.hdr .cartbtn,.hdr .burger,.hdr .btn{transition:color .35s ease,background-color .35s ease,border-color .35s ease}
+.hdr .logo,.hdr .nav a,.hdr .burger,.hdr .btn{transition:color .35s ease,background-color .35s ease,border-color .35s ease}
 .hdr.over{background:transparent;border-bottom-color:rgba(251,248,244,.2)}
 .hdr.over .logo,.hdr.over .nav a{color:var(--ivoire)}
 .hdr.over .nav a:hover{border-bottom-color:var(--ivoire)}
-.hdr.over .cartbtn,.hdr.over .burger{color:var(--ivoire);border-color:rgba(251,248,244,.45)}
-.hdr.over .cartbtn b{color:var(--ivoire)}
+.hdr.over .burger{color:var(--ivoire);border-color:rgba(251,248,244,.45)}
 .hdr.over .btn-solid{background:var(--ivoire);border-color:var(--ivoire);color:var(--encre)}
 .hdr.over .btn-solid:hover{background:transparent;color:var(--ivoire)}
 /* Header jamais blanc : transparent sur le hero, encre translucide + flou après défilement */
 .hdr{background:rgba(42,37,33,.92);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);border-bottom:1px solid rgba(139,125,111,.45)}
 .hdr .logo,.hdr .nav a{color:var(--ivoire)}
 .hdr .nav a:hover{border-bottom-color:var(--taupe-clair)}
-.hdr .cartbtn{border:0;padding:0 4px;color:var(--ivoire);display:inline-flex;align-items:center;gap:8px}
-.hdr .cartbtn b{display:inline-grid;place-items:center;min-width:20px;height:20px;padding:0 5px;background:var(--taupe);color:var(--ivoire);font-size:.66rem;letter-spacing:0;font-weight:600;line-height:1}
-.hdr .cartbtn b[hidden]{display:none!important}
 .hdr .burger{border:0;color:var(--ivoire);padding:0 4px}
 .hdr .btn-solid,.hdr.over .btn-solid{background:transparent;border-color:rgba(251,248,244,.8);color:var(--ivoire)}
 .hdr .btn-solid:hover,.hdr.over .btn-solid:hover{background:var(--ivoire);border-color:var(--ivoire);color:var(--encre)}
 .hdr.over{background:transparent;-webkit-backdrop-filter:none;backdrop-filter:none;border-bottom-color:rgba(251,248,244,.18)}
-.hdr.over .cartbtn b{color:var(--ivoire)}
 body::before{background:rgba(42,37,33,.92)}
 html.hero-top body::before{background:transparent}
 @media (max-width:900px){.hdr .nav{background:rgba(42,37,33,.97);border-bottom-color:rgba(139,125,111,.45)}.hdr .nav a{border-bottom-color:rgba(139,125,111,.3)}}
-@media (max-width:400px){.hdr .cartbtn,.hdr .burger{padding:0 4px}}
+@media (max-width:400px){.hdr .burger{padding:0 4px}}
 
 /* Hero : diaporama plein cadre, texte centré */
 .hero{position:relative;isolation:isolate;display:flex;flex-direction:column;margin-top:calc(-1 * var(--hdr) - 1px);height:100vh;height:100svh;background:var(--nuit);color:var(--ivoire);overflow:hidden}
@@ -178,19 +177,16 @@ html.hero-top body::before{background:transparent}
   .hero-foot{display:none}
 }
 
-/* Section 2 : actions */
-.duo{background:var(--lin)}
-.duo .wrap{display:grid;grid-template-columns:1fr 1fr;padding-block:0}
-.duo article{padding:clamp(36px,5vw,72px) clamp(0px,4vw,64px) clamp(36px,5vw,72px) 0;display:flex;flex-direction:column;gap:14px;align-items:flex-start;min-width:0}
-.duo article + article{border-left:1px solid var(--taupe-clair);padding-left:clamp(24px,4vw,64px)}
-.duo h2{font-size:clamp(1.8rem,3.2vw,2.6rem)}
-.duo p{color:var(--taupe-fonce);max-width:42ch}
-.duo .btn{margin-top:8px}
-@media (max-width:720px){
-  .duo .wrap{grid-template-columns:1fr}
-  .duo article{padding:36px 0}
-  .duo article + article{border-left:0;border-top:1px solid var(--taupe-clair);padding-left:0}
-}
+/* Section 2 : réservations par téléphone */
+.callband{background:var(--lin);border-bottom:1px solid var(--taupe-clair)}
+.callband .wrap{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:24px clamp(32px,6vw,96px);align-items:center;padding-block:clamp(44px,6vw,84px)}
+.cb-txt{display:flex;flex-direction:column;gap:12px;min-width:0}
+.cb-txt h2{font-size:clamp(1.9rem,3.6vw,3rem)}
+.cb-txt p:last-child{color:var(--taupe-fonce);max-width:48ch}
+.cb-act{display:flex;flex-direction:column;align-items:flex-start;gap:18px;min-width:0}
+.cb-num{font-family:var(--f-display);font-size:clamp(2.1rem,4.6vw,3.6rem);line-height:1;letter-spacing:.03em;font-variant-numeric:lining-nums tabular-nums;white-space:nowrap;user-select:all;color:var(--encre)}
+@media (max-width:820px){.callband .wrap{grid-template-columns:1fr}}
+@media (max-width:440px){.cb-act,.cb-act .btn{width:100%}}
 
 /* Section 3 : la maison */
 .maison .wrap{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(28px,6vw,96px);align-items:center;padding-block:clamp(56px,8vw,120px)}
@@ -224,11 +220,10 @@ html.hero-top body::before{background:transparent}
 .carte-head{padding-block:clamp(48px,7vw,96px) 32px;display:flex;flex-direction:column;gap:14px}
 .carte-head h2{font-size:clamp(2.4rem,5vw,4rem)}
 .carte-head p{color:var(--taupe-fonce);max-width:52ch}
-.bread{border:1px solid var(--encre);display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 32px;align-items:center;padding:clamp(20px,3vw,32px);margin-bottom:clamp(40px,5vw,64px);background:var(--blanc)}
+.bread{border:1px solid var(--encre);display:grid;grid-template-columns:minmax(0,1fr);gap:20px 32px;align-items:center;padding:clamp(20px,3vw,32px);margin-bottom:clamp(40px,5vw,64px);background:var(--blanc)}
 .bread h3{font-size:clamp(1.5rem,2.6vw,2rem)}
 .bread p{color:var(--taupe-fonce);margin-top:6px}
 .bread p b{color:var(--encre);font-weight:500}
-@media (max-width:640px){.bread{grid-template-columns:1fr}.bread .btn{width:100%}}
 .carte-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(32px,5vw,80px);padding-bottom:clamp(56px,7vw,96px)}
 .catnav{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hdr) + 28px);align-self:start;display:flex;flex-direction:column;border-left:1px solid var(--line)}
 .catnav a{text-decoration:none;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);padding:9px 0 9px 18px;margin-left:-1px;border-left:1px solid transparent;line-height:1.4}
@@ -251,12 +246,6 @@ html.hero-top body::before{background:transparent}
 .dish-foot{display:flex;flex-wrap:wrap;gap:8px 16px;align-items:center;margin-top:4px}
 .tag{font-size:.66rem;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe-fonce)}
 .note{font-size:.84rem;color:var(--muted)}
-.incart{font-size:.7rem;letter-spacing:.16em;text-transform:uppercase;color:var(--encre);border-bottom:1px solid var(--encre)}
-.adds{display:flex;flex-wrap:wrap;gap:8px;margin-left:auto}
-.add{background:var(--blanc);border:1px solid var(--taupe-clair);min-height:36px;padding:0 12px;font-size:.7rem;letter-spacing:.14em;text-transform:uppercase;cursor:pointer;white-space:nowrap;color:var(--encre)}
-.add b{font-weight:500;color:var(--taupe-fonce);margin-left:4px}
-.add:hover{border-color:var(--encre);background:var(--encre);color:var(--blanc)}
-.add:hover b{color:var(--taupe-clair)}
 .extras{margin-top:16px;background:var(--lin);padding:4px 18px}
 .extras .dish:last-child{border-bottom:0}
 @media (max-width:900px){
@@ -270,7 +259,6 @@ html.hero-top body::before{background:transparent}
   .group + .group{margin-top:28px}
 }
 @media (max-width:520px){
-  .adds{margin-left:0;width:100%}
   .dish h4{font-size:1.12rem}
 }
 
@@ -302,35 +290,13 @@ html.hero-top body::before{background:transparent}
 .resa .intro p{color:var(--taupe-fonce);max-width:40ch}
 .card{border:1px solid var(--line);padding:clamp(20px,3vw,36px);background:var(--blanc);min-width:0}
 @media (max-width:900px){.resa .wrap{grid-template-columns:1fr}}
-.field{display:flex;flex-direction:column;gap:8px;margin-bottom:20px;min-width:0}
-.field label,.field .lbl{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe-fonce);font-weight:500}
-input,select,textarea{width:100%;min-height:48px;border:1px solid var(--taupe-clair);background:var(--blanc);padding:10px 14px;font-size:1rem}
-input:focus,select:focus,textarea:focus{outline:none;border-color:var(--encre)}
-textarea{min-height:88px;resize:vertical}
-.row2{display:grid;grid-template-columns:1fr 1fr;gap:0 16px}
-@media (max-width:520px){.row2{grid-template-columns:1fr}}
-.seg{display:flex;flex-wrap:wrap;gap:6px}
-.seg button{min-width:46px;min-height:44px;padding:0 12px;border:1px solid var(--taupe-clair);background:var(--blanc);cursor:pointer;font-size:.92rem}
-.seg button[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:var(--blanc)}
-.scroller{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px;scrollbar-width:thin}
-.day{flex:none;width:64px;min-height:72px;border:1px solid var(--taupe-clair);background:var(--blanc);cursor:pointer;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:1px;line-height:1.1}
-.day small{font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
-.day b{font-family:var(--f-display);font-weight:400;font-size:1.4rem}
-.day[aria-pressed="true"]{background:var(--encre);border-color:var(--encre);color:var(--blanc)}
-.day[aria-pressed="true"] small{color:var(--taupe-clair)}
-.day:disabled{opacity:.4;cursor:not-allowed;background:var(--lin)}
-.empty-slots{color:var(--muted);font-size:.92rem}
-.err{color:var(--err);font-size:.9rem;min-height:0}
-.err:empty{display:none}
-.demo{font-size:.78rem;color:var(--muted);margin-top:12px}
-.done{display:flex;flex-direction:column;gap:12px;align-items:flex-start}
-.done h3{font-size:clamp(1.6rem,3vw,2.2rem)}
-.done .code{font-family:var(--f-display);font-size:1.8rem;letter-spacing:.08em}
-.qr{background:var(--blanc);border:1px solid var(--line);padding:14px;width:200px;max-width:100%}
-.qr img,.qr canvas{display:block;max-width:100%;height:auto}
-.recap{width:100%;border-top:1px solid var(--line)}
-.recap div{display:flex;justify-content:space-between;gap:16px;padding:8px 0;border-bottom:1px solid var(--line);font-size:.92rem}
-.recap span:last-child{white-space:nowrap}
+/* Carte d'appel (réservation par téléphone uniquement) */
+.callcard{display:flex;flex-direction:column;gap:14px}
+.callcard .lbl{font-size:.7rem;letter-spacing:.2em;text-transform:uppercase;color:var(--taupe-fonce);font-weight:500}
+.callcard .lbl + .hours{margin-top:-4px}
+.callcard .stack{margin:0 0 18px}
+.tel.big{font-size:clamp(2rem,4.4vw,3rem);line-height:1.05;font-variant-numeric:lining-nums tabular-nums}
+@media (max-width:440px){.callcard .stack .btn{flex:1 1 100%}}
 
 /* Infos */
 .infos{background:var(--lin)}
@@ -348,33 +314,6 @@ textarea{min-height:88px;resize:vertical}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;align-items:center;padding-block:28px;font-size:.8rem;color:var(--muted)}
 footer .logo{font-size:.9rem;color:var(--encre)}
-
-/* Panier */
-.cartbar{position:fixed;left:0;right:0;bottom:0;z-index:40;border:0;background:var(--encre);color:var(--blanc);cursor:pointer;padding:0 max(16px,env(safe-area-inset-right,0px)) env(safe-area-inset-bottom,0px) max(16px,env(safe-area-inset-left,0px));text-align:left}
-.cartbar .in{display:flex;justify-content:space-between;align-items:center;gap:16px;min-height:58px;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase}
-.cartbar .in span:last-child{white-space:nowrap}
-body.has-bar{padding-bottom:calc(58px + env(safe-area-inset-bottom,0px))}
-@media (min-width:901px){.cartbar{display:none}body.has-bar{padding-bottom:0}}
-.scrim{position:fixed;inset:0;background:rgba(42,37,33,.38);z-index:70}
-.drawer{position:fixed;top:0;right:0;bottom:0;width:min(440px,100%);background:var(--blanc);z-index:80;display:flex;flex-direction:column;transform:translateX(100%);transition:transform .28s ease;border-left:1px solid var(--line);visibility:hidden}
-.drawer.open{transform:none;visibility:visible}
-.drawer-h{display:flex;justify-content:space-between;align-items:center;gap:16px;padding:calc(18px + env(safe-area-inset-top,0px)) max(20px,env(safe-area-inset-right,0px)) 18px 20px;border-bottom:1px solid var(--line)}
-.drawer-h h3{font-size:1.6rem}
-.xbtn{background:none;border:1px solid var(--line);min-height:40px;padding:0 14px;font-size:.7rem;letter-spacing:.18em;text-transform:uppercase;cursor:pointer}
-.drawer-b{flex:1;overflow-y:auto;padding:16px max(20px,env(safe-area-inset-right,0px)) calc(24px + env(safe-area-inset-bottom,0px)) 20px}
-.line{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:6px 12px;padding:14px 0;border-bottom:1px solid var(--line);align-items:center}
-.line .n{font-size:.98rem;min-width:0}
-.line .p{white-space:nowrap;text-align:right;font-weight:500}
-.line .u{white-space:nowrap;text-align:right;color:var(--muted);font-size:.8rem}
-.qty{display:inline-flex;align-items:center;border:1px solid var(--taupe-clair);justify-self:start}
-.qty button{width:38px;height:36px;border:0;background:none;cursor:pointer;font-size:1.05rem}
-.qty span{min-width:28px;text-align:center;font-size:.92rem}
-.cart-empty{color:var(--muted);padding:24px 0;line-height:1.7}
-.total{display:flex;justify-content:space-between;align-items:baseline;padding:18px 0;margin-bottom:8px;border-bottom:1px solid var(--encre)}
-.total span{font-size:.74rem;letter-spacing:.2em;text-transform:uppercase}
-.total b{font-family:var(--f-display);font-weight:400;font-size:1.6rem;white-space:nowrap}
-.toast{position:fixed;left:50%;transform:translateX(-50%);bottom:calc(24px + env(safe-area-inset-bottom,0px));z-index:90;background:var(--encre);color:var(--blanc);padding:12px 20px;font-size:.84rem;max-width:calc(100% - 32px);text-align:center}
-body.has-bar .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
 /* logo Halal client */
 .halal-mark{border:0!important;background:none!important;padding:0!important;gap:0!important}.halal-mark img{display:block;width:100%;height:100%;object-fit:contain}
 /* contenu repris de l'ancien site : valeurs + réseaux */
@@ -393,13 +332,11 @@ body.has-bar .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
     <a class="logo" href="#top">L'Authentique</a>
     <nav class="nav" id="nav" aria-label="Navigation principale">
       <a href="#carte">La carte</a>
-      <a href="#commander" data-open-order>Commander</a>
       <a href="#reserver">Réserver</a>
       <a href="#infos">Infos</a>
     </nav>
     <div class="hdr-act">
-      <button class="cartbtn" type="button" id="cartBtn" aria-label="Ouvrir le panier">Panier <b id="cartCount" hidden>0</b></button>
-      <a class="btn btn-solid" href="#reserver">Réserver</a>
+      <a class="btn btn-solid hdr-call" href="tel:+33760808041" aria-label="Réserver par téléphone au 07 60 80 80 41"><span class="lab-lg">Réserver · 07 60 80 80 41</span><span class="lab-md">Réserver</span><span class="lab-sm">Appeler</span></a>
       <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
   </div>
@@ -420,8 +357,8 @@ body.has-bar .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
       <h1>L'Authentique</h1>
       <p class="sub">Cuisine française &amp; italienne,<br> viandes 100&nbsp;%&nbsp;Halal.</p>
       <div class="ctas">
-        <button class="btn btn-ivory" type="button" data-go-order>Commander à emporter</button>
-        <a class="btn btn-line" href="#reserver">Réserver une table</a>
+        <a class="btn btn-ivory" href="tel:+33760808041">Réserver par téléphone</a>
+        <a class="btn btn-line" href="#carte">Voir la carte</a>
       </div>
       <span class="cue" aria-hidden="true"></span>
     </div>
@@ -437,20 +374,17 @@ body.has-bar .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
     </div>
   </section>
 
-  <section class="duo" id="commander" aria-label="Commander ou réserver">
+  <section class="callband" aria-labelledby="callTitle">
     <div class="wrap">
-      <article>
-        <p class="label">Click &amp; collect</p>
-        <h2>Commander à emporter</h2>
-        <p>Composez votre commande depuis la carte, choisissez votre heure de retrait. Un QR code confirme votre commande, à présenter au comptoir.</p>
-        <button class="btn" type="button" data-go-order>Commander</button>
-      </article>
-      <article>
-        <p class="label">Sur place</p>
-        <h2>Réserver une table</h2>
-        <p>De 2 à 10 personnes, midi et soir. Choisissez votre jour et votre heure, vous recevez un code de réservation.</p>
-        <a class="btn" href="#reserver">Réserver</a>
-      </article>
+      <div class="cb-txt">
+        <p class="label">Sur place, midi et soir</p>
+        <h2 id="callTitle">Réservations par téléphone</h2>
+        <p>Du mardi au dimanche · le midi du mardi au jeudi · le soir dès 19h30</p>
+      </div>
+      <div class="cb-act">
+        <span class="cb-num">07 60 80 80 41</span>
+        <a class="btn btn-solid" href="tel:+33760808041">Appeler le restaurant</a>
+      </div>
     </div>
   </section>
 
@@ -479,7 +413,7 @@ body.has-bar .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
       <div class="carte-head">
         <p class="label">Midi &amp; soir</p>
         <h2 id="carteTitle">La carte</h2>
-        <p>Chaque plat peut être ajouté à une commande à emporter.</p>
+        <p>Cuisine française et italienne, préparée en cuisine chaque jour.</p>
       </div>
       <div class="bread" role="note" aria-labelledby="breadTitle">
         <div>
@@ -487,7 +421,6 @@ body.has-bar .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
           <h3 id="breadTitle">La panière de pain</h3>
           <p>1<sup>re</sup> panière offerte · <b class="nowrap">2<sup>e</sup> panière : 1,50 €</b></p>
         </div>
-        <button class="btn btn-solid" type="button" data-add="paniere" data-v="-1"><span>Ajouter une panière · <span class="nowrap">1,50 €</span></span></button>
       </div>
       <div class="carte-grid">
         <nav class="catnav" id="catnav" aria-label="Catégories de la carte"></nav>
@@ -533,25 +466,17 @@ body.has-bar .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
       <div class="intro">
         <p class="label">Réservation</p>
         <h2 id="resaTitle">Réserver une table</h2>
-        <p>De 2 à 10 personnes. Vous recevez un code et un QR code à présenter à l'accueil.</p>
-        <p class="demo">Au-delà de 10 personnes, appelez le <span class="nowrap">07 60 80 80 41</span>.</p>
+        <p>Les réservations se font uniquement par téléphone. Appelez-nous, nous vous trouvons une table.</p>
       </div>
-      <div class="card">
-        <form id="resForm" novalidate>
-          <div class="field"><span class="lbl" id="lblParty">Nombre de personnes</span><div class="seg" id="party" role="group" aria-labelledby="lblParty"></div></div>
-          <div class="field"><span class="lbl" id="lblDay">Date</span><div class="scroller" id="resDays" role="group" aria-labelledby="lblDay"></div></div>
-          <div class="field"><span class="lbl" id="lblSlot">Heure</span><div class="seg" id="resSlots" role="group" aria-labelledby="lblSlot"></div></div>
-          <div class="row2">
-            <div class="field"><label for="rName">Nom</label><input id="rName" type="text" autocomplete="name" required></div>
-            <div class="field"><label for="rTel">Téléphone</label><input id="rTel" type="tel" autocomplete="tel" inputmode="tel" required></div>
-          </div>
-          <div class="field"><label for="rMail">E-mail</label><input id="rMail" type="email" autocomplete="email" required></div>
-          <div class="field"><label for="rNote">Commentaire (optionnel)</label><textarea id="rNote" placeholder="Anniversaire, chaise bébé, allergie…"></textarea></div>
-          <p class="err" id="rErr" role="alert"></p>
-          <button class="btn btn-solid" type="submit" style="width:100%">Confirmer la réservation</button>
-          <p class="demo">Démo — sera branché sur WordPress.</p>
-        </form>
-        <div class="done" id="resDone" hidden></div>
+      <div class="card callcard">
+        <p class="lbl">Par téléphone</p>
+        <span class="tel big" id="resaTel">07 60 80 80 41</span>
+        <div class="stack">
+          <a class="btn btn-solid" href="tel:+33760808041">Appeler</a>
+          <button class="btn" type="button" data-copy="resaTel">Copier le numéro</button>
+        </div>
+        <p class="lbl">Horaires</p>
+        <ul class="hours" id="hoursResa"></ul>
       </div>
     </div>
   </section>
@@ -570,7 +495,7 @@ body.has-bar .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
       <div>
         <h2>Téléphone</h2>
         <span class="tel" id="telTxt">07 60 80 80 41</span>
-        <div class="stack"><button class="btn" type="button" id="copyTel">Copier le numéro</button></div>
+        <div class="stack"><a class="btn" href="tel:+33760808041">Appeler</a><button class="btn" type="button" data-copy="telTxt">Copier le numéro</button></div>
         <p class="social">Suivez-nous : <a href="https://www.instagram.com/lauthentique_ali/" target="_blank" rel="noopener">Instagram</a> · <a href="https://fr-fr.facebook.com/people/Lauthentique/100031341288370/" target="_blank" rel="noopener">Facebook</a></p>
       </div>
     </div>
@@ -581,82 +506,29 @@ body.has-bar .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
   <div class="wrap">
     <span class="logo">L'Authentique</span>
     <span>1 Rue Labouche, 31100 Toulouse · <span class="nowrap">07 60 80 80 41</span></span>
-    <span>© 2026 L'Authentique · Démo — sera branché sur WordPress</span>
+    <span>© 2026 L'Authentique · Viandes 100 % Halal</span>
   </div>
 </footer>
 
-<button class="cartbar" id="cartBar" type="button" hidden><span class="in"><span id="barTxt">Voir le panier</span><span id="barTot">0,00 €</span></span></button>
-<div class="scrim" id="scrim" hidden></div>
-<aside class="drawer" id="drawer" role="dialog" aria-modal="true" aria-labelledby="drawerTitle" aria-hidden="true">
-  <div class="drawer-h"><h3 id="drawerTitle">Votre commande</h3><button class="xbtn" type="button" id="closeCart">Fermer</button></div>
-  <div class="drawer-b">
-    <div id="cartView">
-      <div id="lines"></div>
-      <p class="cart-empty" id="cartEmpty">Votre panier est vide.<br>Ajoutez des plats depuis la carte.</p>
-      <form id="orderForm" novalidate hidden>
-        <div class="total"><span>Total</span><b id="total">0,00 €</b></div>
-        <div class="field"><span class="lbl" id="lblPick">Jour de retrait</span><div class="seg" id="pickDays" role="group" aria-labelledby="lblPick"></div></div>
-        <div class="field"><label for="pickSlot">Heure de retrait</label><select id="pickSlot"></select></div>
-        <div class="field"><label for="oName">Nom</label><input id="oName" type="text" autocomplete="name" required></div>
-        <div class="field"><label for="oTel">Téléphone</label><input id="oTel" type="tel" autocomplete="tel" inputmode="tel" required></div>
-        <p class="err" id="oErr" role="alert"></p>
-        <button class="btn btn-solid" type="submit" id="orderSubmit" style="width:100%">Valider la commande</button>
-        <p class="demo">Paiement au retrait. Démo — sera branché sur WordPress.</p>
-      </form>
-    </div>
-    <div class="done" id="orderDone" hidden></div>
-  </div>
-</aside>
-<div class="toast" id="toast" role="status" aria-live="polite" hidden></div>
-
-<script src="https://cdnjs.cloudflare.com/ajax/libs/qrcodejs/1.0.0/qrcode.min.js"></script>
 <script src="carte.js"></script>
 <script>
 (function(){
   var R = window.RESTO, C = window.CARTE, euro = window.euro;
   var $ = function(s){ return document.querySelector(s); };
 
-  /* ---------- index & variantes ---------- */
-  var IDX = { paniere: { id: "paniere", nom: "Panière de pain", prix: 1.50 } };
-  var V = {
-    evian: [["50 cl", 4.00], ["1 L", 4.70]],
-    pellegrino: [["50 cl", 4.00], ["1 L", 4.70]],
-    expresso: [["Expresso", 2.00], ["Allongé", 2.90]],
-    boules: [["1 boule", 2.00], ["2 boules", 3.80], ["3 boules", 5.70]]
-  };
-  C.forEach(function(cat){
-    (cat.items || []).forEach(function(it){ IDX[it.id] = it; });
-    (cat.groupes || []).forEach(function(g){ g.items.forEach(function(it){ IDX[it.id] = it; }); });
-    (cat.extras || []).forEach(function(x, i){ x.id = x.id || (cat.id + "-x" + i); IDX[x.id] = x; });
-  });
-  function variantsOf(it){
-    if (V[it.id]) return V[it.id];
-    if (it.petit) return [["Classique", it.prix], [it.petit.nom, it.petit.prix]];
-    if (it.options) return [["Nature", it.prix], ["+ " + it.options[0].nom, it.prix + it.options[0].prix]];
-    return null;
-  }
-  function shortName(it, v){
-    if (it.id === "boules") return "Glace " + v;
-    if (it.id === "expresso") return v;
-    return it.nom + " · " + v;
-  }
-
   /* ---------- rendu de la carte ---------- */
   function dishHTML(it){
-    var vs = variantsOf(it);
     var longP = it.prixTexte && it.prixTexte.length > 16;
     var price = longP ? "dès " + euro(it.prix) : (it.prixTexte || euro(it.prix));
     var tags = (it.tags || []).map(function(t){ return '<span class="tag">' + t + '</span>'; }).join("");
     var note = (longP ? '<span class="note">' + it.prixTexte + '</span>' : "") + (it.note ? '<span class="note">' + it.note + '</span>' : "");
-    var adds = vs ? vs.map(function(v, i){
-        var lab = v[0].replace(/^\+ /, "");
-        return '<button type="button" class="add" data-add="' + it.id + '" data-v="' + i + '" aria-label="Ajouter ' + it.nom + ', ' + lab + '">' + (v[0].charAt(0) === "+" ? "+ " : "") + lab + ' <b>' + euro(v[1]) + '</b></button>';
-      }).join("")
-      : '<button type="button" class="add" data-add="' + it.id + '" data-v="-1" aria-label="Ajouter ' + it.nom + '">Ajouter</button>';
-    return '<article class="dish" data-dish="' + it.id + '">' +
+    if (it.petit) note += '<span class="note">' + it.petit.nom + ' <span class="nowrap">' + euro(it.petit.prix) + '</span></span>';
+    if (it.options) note += it.options.map(function(o){ return '<span class="note">Option ' + o.nom.toLowerCase() + ' <span class="nowrap">+' + euro(o.prix) + '</span></span>'; }).join("");
+    var foot = tags + note;
+    return '<article class="dish">' +
       '<div class="dish-top"><h4>' + it.nom + '</h4><span class="leader" aria-hidden="true"></span><span class="price">' + price + '</span></div>' +
       (it.desc ? '<p class="desc">' + it.desc + '</p>' : "") +
-      '<div class="dish-foot">' + tags + note + '<span class="incart" data-count="' + it.id + '" hidden></span><span class="adds">' + adds + '</span></div>' +
+      (foot ? '<div class="dish-foot">' + foot + '</div>' : "") +
       '</article>';
   }
   function catHTML(cat){
@@ -804,227 +676,26 @@ body.has-bar .toast{bottom:calc(72px + env(safe-area-inset-bottom,0px))}
     if (txt){ el.textContent = txt; el.classList.toggle("closed", !open && /^Fermé/.test(txt)); }
   })();
 
-  /* ---------- horaires ---------- */
-  $("#hours").innerHTML = R.horaires.map(function(h){
+  /* ---------- horaires (infos + réservation) ---------- */
+  var hoursHTML = R.horaires.map(function(h){
     return '<li class="' + (h.services.length ? "" : "closed") + '"><span>' + h.jours + '</span><span>' + (h.services.length ? h.services.join(" · ") : "Fermé") + '</span></li>';
   }).join("");
+  ["hours", "hoursResa"].forEach(function(id){ var el = document.getElementById(id); if (el) el.innerHTML = hoursHTML; });
 
-  /* ---------- outils dates ---------- */
-  var JOURS = ["Dim.", "Lun.", "Mar.", "Mer.", "Jeu.", "Ven.", "Sam."];
-  function pad(n){ return (n < 10 ? "0" : "") + n; }
-  function ymd(d){ return d.getFullYear() + "-" + pad(d.getMonth() + 1) + "-" + pad(d.getDate()); }
-  function dateFr(d){ return d.toLocaleDateString("fr-FR", { weekday: "long", day: "numeric", month: "long" }); }
-  function addDays(d, n){ var x = new Date(d.getFullYear(), d.getMonth(), d.getDate()); x.setDate(x.getDate() + n); return x; }
-  function slotsFor(date, leadMin){
-    var ranges = R.creneaux[date.getDay()] || [], out = [], now = new Date(), limit = new Date(now.getTime() + leadMin * 60000);
-    ranges.forEach(function(r){
-      var a = r[0].split(":"), b = r[1].split(":");
-      var t = new Date(date.getFullYear(), date.getMonth(), date.getDate(), +a[0], +a[1]);
-      var end = new Date(date.getFullYear(), date.getMonth(), date.getDate(), +b[0], +b[1]);
-      while (t <= end){
-        if (t > limit) out.push(pad(t.getHours()) + ":" + pad(t.getMinutes()));
-        t = new Date(t.getTime() + 15 * 60000);
+  /* ---------- téléphone : copier le numéro ---------- */
+  document.querySelectorAll("[data-copy]").forEach(function(btn){
+    btn.addEventListener("click", function(){
+      var target = document.getElementById(btn.getAttribute("data-copy"));
+      function sel(){
+        if (!target) return;
+        var r = document.createRange(); r.selectNodeContents(target);
+        var s = window.getSelection(); s.removeAllRanges(); s.addRange(r);
+        btn.textContent = "Numéro sélectionné";
       }
+      try {
+        navigator.clipboard.writeText(R.tel).then(function(){ btn.textContent = "Numéro copié"; }, sel);
+      } catch (e) { sel(); }
     });
-    return out;
-  }
-  function code(prefix, len){ var s = ""; var abc = "ABCDEFGHJKLMNPQRSTUVWXYZ23456789"; for (var i = 0; i < len; i++) s += abc[Math.floor(Math.random() * abc.length)]; return prefix + s; }
-  function drawQR(el, text){
-    el.innerHTML = "";
-    try {
-      if (window.QRCode){ new QRCode(el, { text: text, width: 168, height: 168, colorDark: "#2A2521", colorLight: "#ffffff", correctLevel: QRCode.CorrectLevel.M }); return; }
-    } catch (e) {}
-    el.textContent = text;
-  }
-  function esc(s){ return s.replace(/[<>&"]/g, ""); }
-
-  /* ---------- toast ---------- */
-  var toastEl = $("#toast"), toastT;
-  function toast(msg){ toastEl.textContent = msg; toastEl.hidden = false; clearTimeout(toastT); toastT = setTimeout(function(){ toastEl.hidden = true; }, 1800); }
-
-  /* ---------- panier ---------- */
-  var cart = [];
-  var drawer = $("#drawer"), scrim = $("#scrim");
-  function findLine(key){ for (var i = 0; i < cart.length; i++) if (cart[i].key === key) return cart[i]; return null; }
-  function add(id, v){
-    var it = IDX[id]; if (!it) return;
-    var vs = variantsOf(it), nom = it.nom, prix = it.prix;
-    if (vs && v >= 0){ nom = shortName(it, vs[v][0].replace(/^\+ /, "")); prix = vs[v][1]; }
-    var key = id + "|" + v, l = findLine(key);
-    if (l) l.qty++; else cart.push({ key: key, id: id, nom: nom, prix: prix, qty: 1 });
-    renderCart();
-    toast("Ajouté : " + nom);
-  }
-  function setQty(key, d){
-    var l = findLine(key); if (!l) return;
-    l.qty += d;
-    if (l.qty <= 0) cart = cart.filter(function(x){ return x.key !== key; });
-    renderCart();
-  }
-  function totals(){ var n = 0, t = 0; cart.forEach(function(l){ n += l.qty; t += l.qty * l.prix; }); return { n: n, t: t }; }
-  function renderCart(){
-    var s = totals();
-    $("#cartCount").textContent = s.n; $("#cartCount").hidden = s.n === 0;
-    $("#barTxt").textContent = "Voir le panier · " + s.n + (s.n > 1 ? " articles" : " article");
-    $("#barTot").textContent = euro(s.t);
-    var showBar = s.n > 0 && !drawer.classList.contains("open");
-    $("#cartBar").hidden = !showBar;
-    document.body.classList.toggle("has-bar", showBar);
-    $("#total").textContent = euro(s.t);
-    $("#orderSubmit").textContent = "Valider · " + euro(s.t);
-    $("#cartEmpty").hidden = s.n > 0;
-    $("#orderForm").hidden = s.n === 0;
-    $("#lines").innerHTML = cart.map(function(l){
-      return '<div class="line"><span class="n">' + l.nom + '</span><span class="p">' + euro(l.prix * l.qty) + '</span>' +
-        '<span class="qty"><button type="button" data-q="' + l.key + '" data-d="-1" aria-label="Retirer un ' + l.nom + '">−</button><span>' + l.qty + '</span><button type="button" data-q="' + l.key + '" data-d="1" aria-label="Ajouter un ' + l.nom + '">+</button></span>' +
-        '<span class="u">' + euro(l.prix) + ' / u.</span></div>';
-    }).join("");
-    var per = {};
-    cart.forEach(function(l){ per[l.id] = (per[l.id] || 0) + l.qty; });
-    document.querySelectorAll("[data-count]").forEach(function(el){
-      var n = per[el.getAttribute("data-count")] || 0;
-      el.hidden = n === 0; el.textContent = n + " au panier";
-    });
-  }
-  document.addEventListener("click", function(e){
-    var b = e.target.closest("[data-add]");
-    if (b){ add(b.getAttribute("data-add"), +b.getAttribute("data-v")); return; }
-    var q = e.target.closest("[data-q]");
-    if (q){ setQty(q.getAttribute("data-q"), +q.getAttribute("data-d")); }
-  });
-
-  function openCart(){
-    $("#orderDone").hidden = true; $("#cartView").hidden = false;
-    drawer.classList.add("open"); drawer.setAttribute("aria-hidden", "false");
-    scrim.hidden = false; document.documentElement.style.overflow = "hidden";
-    renderCart();
-    setTimeout(function(){ $("#closeCart").focus(); }, 50);
-  }
-  function closeCart(){
-    drawer.classList.remove("open"); drawer.setAttribute("aria-hidden", "true");
-    scrim.hidden = true; document.documentElement.style.overflow = "";
-    renderCart();
-  }
-  $("#cartBtn").addEventListener("click", openCart);
-  $("#cartBar").addEventListener("click", openCart);
-  $("#closeCart").addEventListener("click", closeCart);
-  scrim.addEventListener("click", closeCart);
-  document.addEventListener("keydown", function(e){ if (e.key === "Escape" && drawer.classList.contains("open")) closeCart(); });
-  document.querySelectorAll("[data-go-order]").forEach(function(b){ b.addEventListener("click", function(){ smoothTo(document.getElementById("carte")); if (totals().n === 0) toast("Ajoutez vos plats depuis la carte"); }); });
-
-  /* jours de retrait */
-  var pick = { day: null };
-  function pickDays(){
-    var out = [], today = new Date();
-    for (var i = 0; i < 7 && out.length < 3; i++){
-      var d = addDays(today, i), s = slotsFor(d, 30);
-      if (s.length) out.push({ d: d, slots: s, label: i === 0 ? "Aujourd'hui" : i === 1 ? "Demain" : JOURS[d.getDay()] + " " + d.getDate() });
-    }
-    return out;
-  }
-  function renderPick(){
-    var days = pickDays();
-    if (!pick.day && days.length) pick.day = ymd(days[0].d);
-    $("#pickDays").innerHTML = days.map(function(x){ var k = ymd(x.d); return '<button type="button" data-pd="' + k + '" aria-pressed="' + (k === pick.day) + '">' + x.label + '</button>'; }).join("");
-    var cur = days.filter(function(x){ return ymd(x.d) === pick.day; })[0];
-    $("#pickSlot").innerHTML = cur ? cur.slots.map(function(s){ return '<option value="' + s + '">' + s + '</option>'; }).join("") : '<option value="">Aucun créneau</option>';
-  }
-  $("#pickDays").addEventListener("click", function(e){ var b = e.target.closest("[data-pd]"); if (!b) return; pick.day = b.getAttribute("data-pd"); renderPick(); });
-  renderPick();
-
-  function digits(s){ return (s || "").replace(/\D/g, ""); }
-  $("#orderForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var err = $("#oErr"), name = $("#oName").value.trim(), tel = $("#oTel").value.trim(), slot = $("#pickSlot").value;
-    if (!cart.length){ err.textContent = "Votre panier est vide."; return; }
-    if (!slot){ err.textContent = "Choisissez une heure de retrait."; return; }
-    if (name.length < 2){ err.textContent = "Indiquez votre nom pour la commande."; $("#oName").focus(); return; }
-    if (digits(tel).length < 10){ err.textContent = "Indiquez un numéro de téléphone à 10 chiffres."; $("#oTel").focus(); return; }
-    err.textContent = "";
-    var num = code("AU-", 5), s = totals(), parts = pick.day.split("-");
-    var d = new Date(+parts[0], +parts[1] - 1, +parts[2]);
-    var recap = cart.map(function(l){ return '<div><span>' + l.qty + ' × ' + l.nom + '</span><span>' + euro(l.qty * l.prix) + '</span></div>'; }).join("");
-    $("#orderDone").innerHTML = '<p class="label">Commande confirmée</p><h3>Merci ' + esc(name) + '</h3>' +
-      '<p class="code">' + num + '</p><p style="color:var(--taupe-fonce)">Retrait ' + dateFr(d) + ' à <b style="color:var(--encre);font-weight:500">' + slot + '</b><br>1 Rue Labouche, 31100 Toulouse</p>' +
-      '<div class="qr" id="orderQR"></div><p style="color:var(--muted);font-size:.88rem">Présentez ce QR code au comptoir. Paiement au retrait.</p>' +
-      '<div class="recap">' + recap + '<div><span><b style="font-weight:500">Total</b></span><span><b style="font-weight:500">' + euro(s.t) + '</b></span></div></div>' +
-      '<button type="button" class="btn" id="newOrder" style="width:100%">Nouvelle commande</button>';
-    drawQR($("#orderQR"), "AUTHENTIQUE|CMD|" + num + "|" + pick.day + " " + slot + "|" + s.t.toFixed(2) + "EUR|" + s.n + "ART");
-    cart = []; renderCart();
-    $("#cartView").hidden = true; $("#orderDone").hidden = false;
-    $("#newOrder").addEventListener("click", function(){ closeCart(); smoothTo(document.getElementById("carte")); });
-  });
-
-  /* ---------- réservation ---------- */
-  var rs = { party: 2, day: null, slot: null };
-  var partyHTML = "";
-  for (var p = R.reservation.min; p <= R.reservation.max; p++) partyHTML += '<button type="button" data-party="' + p + '" aria-pressed="' + (p === rs.party) + '" aria-label="' + p + ' personnes">' + p + '</button>';
-  $("#party").innerHTML = partyHTML;
-  $("#party").addEventListener("click", function(e){
-    var b = e.target.closest("[data-party]"); if (!b) return;
-    rs.party = +b.getAttribute("data-party");
-    $("#party").querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-  });
-  var resDays = [];
-  (function(){
-    var today = new Date();
-    for (var i = 0; i < 14; i++){
-      var d = addDays(today, i), s = slotsFor(d, 60);
-      resDays.push({ d: d, k: ymd(d), slots: s });
-    }
-  })();
-  function renderResDays(){
-    if (!rs.day){ var first = resDays.filter(function(x){ return x.slots.length; })[0]; if (first) rs.day = first.k; }
-    $("#resDays").innerHTML = resDays.map(function(x){
-      var closed = !x.slots.length;
-      return '<button type="button" class="day" data-rd="' + x.k + '" aria-pressed="' + (x.k === rs.day) + '"' + (closed ? " disabled" : "") + ' aria-label="' + dateFr(x.d) + (closed ? ", fermé" : "") + '"><small>' + JOURS[x.d.getDay()] + '</small><b>' + x.d.getDate() + '</b><small>' + (closed ? "fermé" : x.d.toLocaleDateString("fr-FR", { month: "short" })) + '</small></button>';
-    }).join("");
-    renderResSlots();
-  }
-  function renderResSlots(){
-    var cur = resDays.filter(function(x){ return x.k === rs.day; })[0];
-    if (!cur || !cur.slots.length){ $("#resSlots").innerHTML = '<p class="empty-slots">Aucun créneau ce jour-là.</p>'; rs.slot = null; return; }
-    if (cur.slots.indexOf(rs.slot) < 0) rs.slot = null;
-    $("#resSlots").innerHTML = cur.slots.map(function(s){ return '<button type="button" data-rs="' + s + '" aria-pressed="' + (s === rs.slot) + '">' + s + '</button>'; }).join("");
-  }
-  $("#resDays").addEventListener("click", function(e){ var b = e.target.closest("[data-rd]"); if (!b || b.disabled) return; rs.day = b.getAttribute("data-rd"); rs.slot = null; renderResDays(); });
-  $("#resSlots").addEventListener("click", function(e){
-    var b = e.target.closest("[data-rs]"); if (!b) return; rs.slot = b.getAttribute("data-rs");
-    $("#resSlots").querySelectorAll("button").forEach(function(x){ x.setAttribute("aria-pressed", x === b ? "true" : "false"); });
-  });
-  renderResDays();
-
-  $("#resForm").addEventListener("submit", function(e){
-    e.preventDefault();
-    var err = $("#rErr"), name = $("#rName").value.trim(), tel = $("#rTel").value.trim(), mail = $("#rMail").value.trim();
-    if (!rs.day){ err.textContent = "Choisissez une date."; return; }
-    if (!rs.slot){ err.textContent = "Choisissez une heure."; return; }
-    if (name.length < 2){ err.textContent = "Indiquez votre nom."; $("#rName").focus(); return; }
-    if (digits(tel).length < 10){ err.textContent = "Indiquez un numéro de téléphone à 10 chiffres."; $("#rTel").focus(); return; }
-    if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(mail)){ err.textContent = "Indiquez une adresse e-mail valide."; $("#rMail").focus(); return; }
-    err.textContent = "";
-    var c = code("R-", 5), parts = rs.day.split("-"), d = new Date(+parts[0], +parts[1] - 1, +parts[2]);
-    var done = $("#resDone");
-    done.innerHTML = '<p class="label">Réservation confirmée</p><h3>À bientôt, ' + esc(name) + '</h3><p class="code">' + c + '</p>' +
-      '<p style="color:var(--taupe-fonce)">Table pour <b style="color:var(--encre);font-weight:500">' + rs.party + ' personnes</b><br>' + dateFr(d) + ' à <b style="color:var(--encre);font-weight:500">' + rs.slot + '</b></p>' +
-      '<div class="qr" id="resQR"></div><p style="color:var(--muted);font-size:.88rem">Présentez ce QR code à l\'accueil.</p>' +
-      '<button type="button" class="btn" id="newRes" style="width:100%">Nouvelle réservation</button>';
-    drawQR($("#resQR"), "AUTHENTIQUE|RESA|" + c + "|" + rs.day + "|" + rs.slot + "|" + rs.party + "P");
-    $("#resForm").hidden = true; done.hidden = false;
-    smoothTo(done, true);
-    $("#newRes").addEventListener("click", function(){ done.hidden = true; $("#resForm").hidden = false; $("#resForm").reset(); rs.slot = null; renderResSlots(); });
-  });
-
-  /* ---------- téléphone ---------- */
-  $("#copyTel").addEventListener("click", function(){
-    var btn = this;
-    function sel(){ var r = document.createRange(); r.selectNodeContents($("#telTxt")); var s = window.getSelection(); s.removeAllRanges(); s.addRange(r); btn.textContent = "Numéro sélectionné"; }
-    try {
-      navigator.clipboard.writeText(R.tel).then(function(){ btn.textContent = "Numéro copié"; }, sel);
-    } catch (e) { sel(); }
-  });
-
-  renderCart();
-})();
+  });})();
 </script>
 </html>
