@@ -6,8 +6,8 @@ window.RESTO = {
   adresse: "1 Rue Labouche",
   cp: "31100",
   ville: "Toulouse",
-  tel: "07 60 80 80 41",
-  telHref: "+33760808041",
+  tel: "05 31 61 16 91",
+  telHref: "+33531611691",
   halal: "Viandes 100 % Halal, origine certifiée",
   pain: "1re panière de pain offerte · 2e panière : 1,50 €",
   horaires: [

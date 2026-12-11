@@ -27,7 +27,7 @@ img{max-width:100%;display:block}
 html{-webkit-text-size-adjust:100%}
 /* Défilement : géré en JS (animation garantie, voir smoothTo) */
 @media (prefers-reduced-motion:reduce){.cue::after{animation:none!important}}
-/* Étalonnage premium commun à toutes les photos (hors logo Halal et QR) */
+/* Étalonnage premium commun à toutes les photos (hors logo Halal) */
 img[src^="img/"]:not([src*="halal"]){filter:brightness(.9) contrast(1.08) saturate(.82) sepia(.12)}
 body{margin:0;background:var(--blanc);color:var(--encre);font-family:var(--f-body);font-weight:400;font-size:16px;line-height:1.65;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--blanc)}
@@ -267,11 +267,20 @@ html.hero-top body::before{background:transparent}
 .assiette-head{display:flex;flex-direction:column;gap:12px;margin-bottom:clamp(24px,4vw,40px);max-width:52ch}
 .assiette h2{font-size:clamp(2rem,4vw,3.2rem)}
 .assiette-head p:last-child{color:var(--taupe-fonce)}
-.assiette-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px;max-width:740px}
+.assiette-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .assiette-grid figure{margin:0;aspect-ratio:1/1;overflow:hidden;background:var(--lin);min-width:0}
-.assiette-grid img{width:100%;height:100%;object-fit:cover;transition:transform .9s ease}
-@media (min-width:1024px){.assiette-grid{grid-template-columns:repeat(4,minmax(0,1fr));max-width:1320px}}
-@media (hover:hover) and (min-width:1024px){.assiette-grid figure:hover img{transform:scale(1.04)}}
+.assiette-grid figure:first-child{grid-column:span 2;aspect-ratio:4/3}
+.assiette-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.22,.61,.36,1)}
+@media (min-width:640px){
+  .assiette-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
+  .assiette-grid figure:first-child{grid-column:auto;aspect-ratio:1/1}
+}
+@media (min-width:1024px){.assiette-grid{gap:10px;max-width:1320px}}
+@media (hover:hover) and (min-width:1024px){.assiette-grid figure:hover img{transform:scale(1.035)}}
+/* Apparition douce des photos au défilement (désactivée si mouvement réduit) */
+.js-reveal .assiette-grid figure{opacity:0;transform:translateY(18px);transition:opacity .9s cubic-bezier(.22,.61,.36,1),transform .9s cubic-bezier(.22,.61,.36,1);transition-delay:var(--d,0s)}
+.js-reveal .assiette-grid figure.in{opacity:1;transform:none}
+@media (prefers-reduced-motion:reduce){.js-reveal .assiette-grid figure{opacity:1;transform:none;transition:none}}
 
 /* Interlude : photo portrait contenue (jamais agrandie au-delà de sa taille réelle) + phrase éditoriale */
 .interlude{background:var(--lin)}
@@ -336,7 +345,7 @@ footer .logo{font-size:.9rem;color:var(--encre)}
       <a href="#infos">Infos</a>
     </nav>
     <div class="hdr-act">
-      <a class="btn btn-solid hdr-call" href="tel:+33760808041" aria-label="Réserver par téléphone au 07 60 80 80 41"><span class="lab-lg">Réserver · 07 60 80 80 41</span><span class="lab-md">Réserver</span><span class="lab-sm">Appeler</span></a>
+      <a class="btn btn-solid hdr-call" href="tel:+33531611691" aria-label="Réserver par téléphone au 05 31 61 16 91"><span class="lab-lg">Réserver · 05 31 61 16 91</span><span class="lab-md">Réserver</span><span class="lab-sm">Appeler</span></a>
       <button class="burger" type="button" id="burger" aria-expanded="false" aria-controls="nav">Menu</button>
     </div>
   </div>
@@ -357,7 +366,7 @@ footer .logo{font-size:.9rem;color:var(--encre)}
       <h1>L'Authentique</h1>
       <p class="sub">Cuisine française &amp; italienne,<br> viandes 100&nbsp;%&nbsp;Halal.</p>
       <div class="ctas">
-        <a class="btn btn-ivory" href="tel:+33760808041">Réserver par téléphone</a>
+        <a class="btn btn-ivory" href="tel:+33531611691">Réserver par téléphone</a>
         <a class="btn btn-line" href="#carte">Voir la carte</a>
       </div>
       <span class="cue" aria-hidden="true"></span>
@@ -370,7 +379,7 @@ footer .logo{font-size:.9rem;color:var(--encre)}
         <button type="button" aria-label="Photo 2 sur 3 : le claustra en chêne" aria-current="false"></button>
         <button type="button" aria-label="Photo 3 sur 3 : le bonsaï" aria-current="false"></button>
       </div>
-      <p class="f-r"><span class="status" id="status">Ouvert du mardi au dimanche</span><span class="sep"> · </span><span class="tel">07 60 80 80 41</span></p>
+      <p class="f-r"><span class="status" id="status">Ouvert du mardi au dimanche</span><span class="sep"> · </span><span class="tel">05 31 61 16 91</span></p>
     </div>
   </section>
 
@@ -382,8 +391,8 @@ footer .logo{font-size:.9rem;color:var(--encre)}
         <p>Du mardi au dimanche · le midi du mardi au jeudi · le soir dès 19h30</p>
       </div>
       <div class="cb-act">
-        <span class="cb-num">07 60 80 80 41</span>
-        <a class="btn btn-solid" href="tel:+33760808041">Appeler le restaurant</a>
+        <span class="cb-num">05 31 61 16 91</span>
+        <a class="btn btn-solid" href="tel:+33531611691">Appeler le restaurant</a>
       </div>
     </div>
   </section>
@@ -429,7 +438,7 @@ footer .logo{font-size:.9rem;color:var(--encre)}
     </div>
   </section>
 
-  <section class="assiette" aria-labelledby="assietteTitle">
+  <section class="assiette" id="galerie" aria-labelledby="assietteTitle">
     <div class="wrap">
       <div class="assiette-head">
         <p class="label">Fait maison</p>
@@ -437,14 +446,15 @@ footer .logo{font-size:.9rem;color:var(--encre)}
         <p>Des assiettes préparées en cuisine, chaque jour.</p>
       </div>
       <div class="assiette-grid">
-        <figure><img src="img/plats/plat-lentilles.jpg" width="1600" height="1200" loading="lazy" alt="Assiette de lentilles, volaille grillée et jeunes pousses"></figure>
-        <figure><img src="img/plats/plat-tagliatelles.jpg" width="720" height="960" loading="lazy" alt="Tagliatelles fraîches à la crème, tomate cerise"></figure>
-        <figure><img src="img/plats/dessert-verrine.jpg" width="444" height="333" loading="lazy" alt="Verrines dessert au coulis de mangue et tuile croustillante"></figure>
-        <figure><img src="img/plats/plat-salade-chevre.jpg" width="444" height="333" loading="lazy" alt="Salade de jeunes pousses, noix et fromage de chèvre pané"></figure>
-        <figure><img src="img/plats/plat-saumon.jpg" width="720" height="960" loading="lazy" alt="Assiette de saumon, citron et ciboulette"></figure>
-        <figure><img src="img/plats/plat-mijote.jpg" width="444" height="333" loading="lazy" alt="Plat mijoté, pommes de terre et carottes"></figure>
-        <figure><img src="img/plats/plat-tomates-farcies.jpg" width="720" height="960" loading="lazy" alt="Tomates farcies sur lit de verdure et pesto"></figure>
-        <figure><img src="img/plats/plat-pizzettes-roquette.jpg" width="444" height="333" loading="lazy" alt="Pizzettes à la roquette et tomates cerises"></figure>
+        <figure><img src="img/galerie/gambas-risotto.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Gambas grillées en persillade sur un risotto crémeux"></figure>
+        <figure><img src="img/galerie/entrecote-brie.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Entrecôte nappée de brie fondu et ciboulette, frites maison et sauce"></figure>
+        <figure><img src="img/galerie/souris-agneau.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Souris d'agneau confite et laquée, pommes de terre persillées"></figure>
+        <figure><img src="img/galerie/carpaccio-burrata.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Carpaccio de bœuf, burrata, pesto, tomates cerises et olives"></figure>
+        <figure><img src="img/galerie/mi-cuit-chocolat.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Mi-cuit au chocolat au cœur coulant, crème vanille et pensée"></figure>
+        <figure><img src="img/galerie/salade-perigourdine.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Salade périgourdine : gésiers, magret séché, toast et tuile noire"></figure>
+        <figure><img src="img/galerie/foie-gras.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Foie gras mi-cuit maison, confiture de figues, toasts et mesclun"></figure>
+        <figure><img src="img/galerie/tiramisu.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Tiramisu dressé à l'emporte-pièce, saupoudré de sucre glace et cacao"></figure>
+        <figure><img src="img/galerie/gratin.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Plat gratiné au four, salade fraîche et jus de fruits"></figure>
       </div>
     </div>
   </section>
@@ -470,9 +480,9 @@ footer .logo{font-size:.9rem;color:var(--encre)}
       </div>
       <div class="card callcard">
         <p class="lbl">Par téléphone</p>
-        <span class="tel big" id="resaTel">07 60 80 80 41</span>
+        <span class="tel big" id="resaTel">05 31 61 16 91</span>
         <div class="stack">
-          <a class="btn btn-solid" href="tel:+33760808041">Appeler</a>
+          <a class="btn btn-solid" href="tel:+33531611691">Appeler</a>
           <button class="btn" type="button" data-copy="resaTel">Copier le numéro</button>
         </div>
         <p class="lbl">Horaires</p>
@@ -494,8 +504,8 @@ footer .logo{font-size:.9rem;color:var(--encre)}
       </div>
       <div>
         <h2>Téléphone</h2>
-        <span class="tel" id="telTxt">07 60 80 80 41</span>
-        <div class="stack"><a class="btn" href="tel:+33760808041">Appeler</a><button class="btn" type="button" data-copy="telTxt">Copier le numéro</button></div>
+        <span class="tel" id="telTxt">05 31 61 16 91</span>
+        <div class="stack"><a class="btn" href="tel:+33531611691">Appeler</a><button class="btn" type="button" data-copy="telTxt">Copier le numéro</button></div>
         <p class="social">Suivez-nous : <a href="https://www.instagram.com/lauthentique_ali/" target="_blank" rel="noopener">Instagram</a> · <a href="https://fr-fr.facebook.com/people/Lauthentique/100031341288370/" target="_blank" rel="noopener">Facebook</a></p>
       </div>
     </div>
@@ -505,7 +515,7 @@ footer .logo{font-size:.9rem;color:var(--encre)}
 <footer>
   <div class="wrap">
     <span class="logo">L'Authentique</span>
-    <span>1 Rue Labouche, 31100 Toulouse · <span class="nowrap">07 60 80 80 41</span></span>
+    <span>1 Rue Labouche, 31100 Toulouse · <span class="nowrap">05 31 61 16 91</span></span>
     <span>© 2026 L'Authentique · Viandes 100 % Halal</span>
   </div>
 </footer>
@@ -696,6 +706,27 @@ footer .logo{font-size:.9rem;color:var(--encre)}
         navigator.clipboard.writeText(R.tel).then(function(){ btn.textContent = "Numéro copié"; }, sel);
       } catch (e) { sel(); }
     });
-  });})();
+  });
+
+  /* ---------- galerie « Dans l'assiette » : apparition douce, en décalé ---------- */
+  (function(){
+    var figs = document.querySelectorAll(".assiette-grid figure");
+    if (!figs.length || !("IntersectionObserver" in window)) return;
+    if (window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches) return;
+    document.documentElement.classList.add("js-reveal");
+    var io = new IntersectionObserver(function(entries){
+      entries.forEach(function(e){
+        if (!e.isIntersecting) return;
+        var cols = window.innerWidth >= 640 ? 3 : 2;
+        var i = Array.prototype.indexOf.call(figs, e.target);
+        var col = window.innerWidth >= 640 ? i % cols : (i === 0 ? 0 : (i - 1) % cols);
+        e.target.style.setProperty("--d", (col * 0.12) + "s");
+        e.target.classList.add("in");
+        io.unobserve(e.target);
+      });
+    }, { rootMargin: "0px 0px -8% 0px", threshold: 0.12 });
+    figs.forEach(function(f){ io.observe(f); });
+  })();
+})();
 </script>
 </html>
