@@ -121,7 +121,7 @@ window.CARTE = [
       { id: "micuit", nom: "Mi-cuit au chocolat", desc: "Cœur fondant, glace vanille, chantilly maison.", prix: 8.10 },
       { id: "tiramisu", nom: "Tiramisu du moment", desc: "Selon l'inspiration du chef.", prix: 8.10 },
       { id: "pistache", nom: "Tartelette pistache fusion", desc: "Insert pistache, ganache chocolat blanc vanille, éclats de pistache.", prix: 9.90 },
-      { id: "pavlova", nom: "Pavlova framboise-vanille", desc: "Meringue croustillante, crème vanille Bourbon, framboises maison.", prix: 9.90 }
+      { id: "pavlova", nom: "Pavlova fraise, framboise, basilic", desc: "Meringue croustillante, fraise, framboise et basilic.", prix: 9.90 }
     ]
   },
   {
