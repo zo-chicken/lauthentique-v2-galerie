@@ -1,0 +1,936 @@
+<!doctype html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>Réservation · Démo · L'Authentique</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@300;400;500;600&display=swap">
+<style>
+:root{
+  --blanc:#FFFFFF; --lin:#F4F0EB; --taupe-clair:#D8CEC3; --taupe:#8B7D6F; --taupe-fonce:#5E5348; --encre:#2A2521;
+  --muted:#6B6158; --line:#E3DBD1; --err:#9A3B2E; --ivoire:#FBF8F4; --nuit:#1F1A16; --ok:#2F5D3A;
+  --f-display:"Gilda Display","Didot","Bodoni 72","Times New Roman",serif;
+  --f-body:"Jost","Futura","Century Gothic","Segoe UI",system-ui,sans-serif;
+}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%;scroll-behavior:smooth}
+body{margin:0;background:var(--ivoire);color:var(--encre);font-family:var(--f-body);font-size:16px;line-height:1.55;overflow-x:hidden}
+button,input,select,textarea{font:inherit;color:inherit;border-radius:0}
+a{color:inherit}
+h1,h2,h3{font-family:var(--f-display);font-weight:400;margin:0;line-height:1.1}
+p{margin:0}
+[hidden]{display:none!important}
+.label{font-size:.7rem;letter-spacing:.22em;text-transform:uppercase;color:var(--taupe);font-weight:500}
+.small{font-size:.84rem;color:var(--muted)}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:8px;min-height:46px;padding:0 22px;border:1px solid var(--encre);background:var(--blanc);color:var(--encre);font-size:.74rem;letter-spacing:.18em;text-transform:uppercase;font-weight:500;cursor:pointer;text-decoration:none;transition:background .2s,color .2s}
+.btn:hover{background:var(--lin)}
+.btn.dark{background:var(--encre);color:var(--blanc)}
+.btn.dark:hover{background:var(--nuit)}
+.btn.sm{min-height:40px;padding:0 14px;font-size:.68rem;letter-spacing:.14em}
+.btn:disabled{opacity:.4;cursor:not-allowed}
+:focus-visible{outline:2px solid var(--taupe-fonce);outline-offset:2px}
+
+/* En-tête */
+.top{position:sticky;top:0;z-index:30;background:var(--blanc);border-bottom:1px solid var(--line)}
+.top .in{max-width:1240px;margin:0 auto;padding:0 20px;display:flex;align-items:center;gap:16px;min-height:64px;flex-wrap:wrap}
+.logo{font-family:var(--f-display);letter-spacing:.3em;text-transform:uppercase;text-decoration:none;font-size:1rem;white-space:nowrap}
+.draft{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;background:var(--lin);color:var(--taupe-fonce);padding:5px 9px;border:1px dashed var(--taupe-clair);white-space:nowrap}
+.tabs{margin-left:auto;display:flex;border:1px solid var(--encre)}
+.tabs button{background:var(--blanc);border:0;padding:10px 16px;font-size:.7rem;letter-spacing:.15em;text-transform:uppercase;cursor:pointer;position:relative;font-weight:500}
+.tabs button+button{border-left:1px solid var(--encre)}
+.tabs button[aria-selected="true"]{background:var(--encre);color:var(--blanc)}
+.bdg{display:inline-flex;align-items:center;justify-content:center;min-width:18px;height:18px;padding:0 5px;margin-left:6px;background:var(--err);color:#fff;font-size:.64rem;letter-spacing:0}
+@media (max-width:820px){
+  .top .in{gap:10px;padding:10px 14px 0;min-height:0}
+  .tabs{order:3;width:100%;margin:0 0 10px}
+  .tabs button{flex:1;padding:10px 4px;font-size:.6rem;letter-spacing:.08em}
+}
+
+.wrap{max-width:1240px;margin:0 auto;padding:44px 20px 90px}
+@media (max-width:640px){.wrap{padding:26px 14px 70px}}
+
+/* ===== Côté client ===== */
+.client{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:56px;align-items:start}
+.intro{position:sticky;top:110px}
+.intro h1{font-size:clamp(2.2rem,4.2vw,3.5rem);margin:12px 0 16px}
+.lead{font-size:1.08rem;color:var(--taupe-fonce);max-width:34ch}
+.facts{list-style:none;padding:0;margin:30px 0 0;border-top:1px solid var(--line)}
+.facts li{padding:14px 0;border-bottom:1px solid var(--line);display:grid;grid-template-columns:130px 1fr;gap:12px;font-size:.95rem}
+.facts .label{padding-top:3px}
+.hor{display:grid;gap:2px}
+a[href^="tel:"]{white-space:nowrap}
+.intro .small{margin-top:18px}
+@media (max-width:900px){
+  .client{grid-template-columns:1fr;gap:26px}
+  .intro{position:static}
+  .facts{margin-top:20px}
+  .facts li{grid-template-columns:110px 1fr}
+}
+.card{background:var(--blanc);border:1px solid var(--line)}
+.step{padding:24px 26px;border-bottom:1px solid var(--line)}
+.step h2{font-size:1.4rem;display:flex;gap:12px;align-items:baseline;margin-bottom:16px}
+.num{font-family:var(--f-body);font-size:.7rem;letter-spacing:.2em;color:var(--taupe);font-weight:500}
+@media (max-width:640px){.step{padding:20px 16px}.step h2{font-size:1.22rem}}
+.chip{min-height:46px;border:1px solid var(--line);background:var(--blanc);cursor:pointer;font-size:.98rem;display:flex;flex-direction:column;align-items:center;justify-content:center;line-height:1.1;transition:border-color .15s,background .15s}
+.chip:hover:not(:disabled){border-color:var(--encre)}
+.chip[aria-pressed="true"]{background:var(--encre);color:var(--blanc);border-color:var(--encre)}
+.chip:disabled{color:#B9AEA3;background:var(--ivoire);cursor:not-allowed}
+.chip small{font-size:.6rem;letter-spacing:.08em;text-transform:uppercase;margin-top:2px}
+.pax{display:grid;grid-template-columns:repeat(9,minmax(0,1fr));gap:6px}
+@media (max-width:420px){.pax{grid-template-columns:repeat(5,minmax(0,1fr))}}
+.hint{font-size:.86rem;color:var(--muted);margin-top:12px}
+.hint.warn{color:#8A5A12}
+.days{display:flex;gap:6px;overflow-x:auto;padding-bottom:8px;scroll-snap-type:x proximity;scrollbar-width:thin}
+.day{flex:0 0 70px;scroll-snap-align:start;padding:10px 4px;gap:3px;min-height:84px}
+.day .dw{font-size:.68rem;letter-spacing:.12em;text-transform:uppercase}
+.day b{font-family:var(--f-display);font-weight:400;font-size:1.5rem;line-height:1}
+.day .dm{font-size:.66rem;letter-spacing:.06em}
+.day:disabled b{text-decoration:line-through}
+.svcpick+.svcpick{margin-top:20px}
+.svcpick .label span{color:var(--muted);letter-spacing:.08em;text-transform:none;margin-left:8px}
+.slots{display:grid;grid-template-columns:repeat(auto-fill,minmax(78px,1fr));gap:6px;margin-top:10px}
+.slot:disabled{text-decoration:line-through}
+.slot small{text-decoration:none}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+@media (max-width:560px){.grid2{grid-template-columns:1fr}}
+.field{display:flex;flex-direction:column;gap:6px}
+.field>span{font-size:.72rem;letter-spacing:.14em;text-transform:uppercase;color:var(--taupe-fonce);font-weight:500}
+.field input,.field select,.field textarea,.fl input,.fl select{min-height:46px;border:1px solid var(--line);background:var(--blanc);padding:10px 12px;width:100%}
+.field textarea{min-height:76px;resize:vertical}
+.field input:focus,.field select:focus,.field textarea:focus{border-color:var(--encre);outline:none}
+.field.bad input{border-color:var(--err);background:#FCF5F3}
+.field .msg{display:none;font-size:.78rem;color:var(--err)}
+.field.bad .msg{display:block}
+.full{grid-column:1/-1}
+.ck{display:flex;gap:10px;align-items:flex-start;font-size:.9rem;cursor:pointer}
+.ck input{width:18px;height:18px;margin:2px 0 0;accent-color:var(--encre)}
+.sum{padding:22px 26px;background:var(--lin);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;position:sticky;bottom:0}
+.sum p{font-size:.95rem}
+.sum .btn{min-width:250px}
+@media (max-width:640px){.sum{padding:16px}.sum .btn{width:100%;min-width:0}}
+.err{color:var(--err);font-size:.86rem;width:100%}
+.err:empty{display:none}
+.legal{font-size:.76rem;color:var(--muted);margin-top:14px}
+.done{padding:44px 30px;text-align:center}
+.check{width:64px;height:64px;margin:0 auto 18px;border:1px solid var(--encre);display:flex;align-items:center;justify-content:center;font-size:1.7rem}
+.done.wait .check{border-color:#C9A45B;color:#8A5A12}
+.done h2{font-size:clamp(1.7rem,3vw,2.3rem);margin:10px 0 22px}
+.recap{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin:0 0 22px;text-align:left}
+.recap div{padding:14px 16px}
+.recap div+div{border-left:1px solid var(--line)}
+.recap dt{font-size:.66rem;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe)}
+.recap dd{margin:4px 0 0;font-size:1rem}
+@media (max-width:640px){.recap{grid-template-columns:1fr 1fr}.recap div:nth-child(3){border-left:0}.recap div:nth-child(n+3){border-top:1px solid var(--line)}}
+.done .msgs{max-width:52ch;margin:0 auto;color:var(--taupe-fonce)}
+.done .btns{display:flex;gap:10px;justify-content:center;flex-wrap:wrap;margin:26px 0 14px}
+.sms{max-width:330px;margin:24px auto 0;text-align:left;background:var(--lin);padding:14px 16px;font-size:.86rem;border-left:3px solid var(--taupe)}
+.sms .label{display:block;margin-bottom:6px}
+
+/* ===== Côté restaurant ===== */
+.rhead{display:flex;flex-wrap:wrap;gap:16px;align-items:flex-end;justify-content:space-between}
+.rhead h1{font-size:clamp(1.9rem,3.4vw,2.8rem);margin-top:8px}
+.rnav{display:flex;gap:6px;flex-wrap:wrap;align-items:center}
+.rnav input{min-height:40px;border:1px solid var(--encre);padding:0 10px;background:var(--blanc)}
+.ractions{display:flex;gap:8px;flex-wrap:wrap;margin:20px 0 22px}
+.kpis{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:1px;background:var(--line);border:1px solid var(--line)}
+.kpi{background:var(--blanc);padding:18px 20px;display:flex;flex-direction:column;gap:2px}
+.kpi b{font-family:var(--f-display);font-weight:400;font-size:2.1rem;line-height:1.1}
+.kpi.alert b{color:#8A5A12}
+@media (max-width:760px){.kpis{grid-template-columns:1fr 1fr}.kpi{padding:14px}}
+.svc{background:var(--blanc);border:1px solid var(--line);margin-top:22px}
+.svc-h{display:flex;flex-wrap:wrap;gap:16px;justify-content:space-between;align-items:flex-end;padding:20px 22px;border-bottom:1px solid var(--line)}
+.svc-h h2{font-size:1.8rem}
+.svc-cnt{min-width:220px}
+.svc-cnt p b{font-family:var(--f-display);font-weight:400;font-size:1.6rem}
+.fill{height:6px;background:var(--lin);margin:6px 0}
+.fill i{display:block;height:100%;background:var(--taupe-fonce);transition:width .4s}
+.tl{display:flex;gap:4px;overflow-x:auto;padding:16px 22px 14px;border-bottom:1px solid var(--line)}
+.tl .s{flex:1 0 50px;display:flex;flex-direction:column;align-items:center;gap:4px;font-size:.7rem}
+.tl .b{width:100%;height:46px;background:var(--lin);position:relative}
+.tl .b i{position:absolute;left:0;right:0;bottom:0;background:var(--taupe-clair);transition:height .4s}
+.tl .s.mid .b i{background:var(--taupe)}
+.tl .s.full .b i{background:var(--encre)}
+.tl em{font-style:normal;color:var(--muted);font-size:.66rem}
+.legend{display:flex;gap:14px;flex-wrap:wrap;padding:0 22px 14px;font-size:.72rem;color:var(--muted);border-bottom:1px solid var(--line)}
+.legend i{display:inline-block;width:10px;height:10px;margin-right:5px;vertical-align:-1px}
+.row{display:grid;grid-template-columns:60px minmax(0,1.5fr) 64px 130px minmax(0,1.3fr) 112px 236px;gap:12px;align-items:center;padding:12px 22px;border-bottom:1px solid var(--line);font-size:.92rem;transition:background .6s}
+.row:last-child{border-bottom:0}
+.row.rh{font-size:.64rem;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);padding-block:10px;background:var(--ivoire)}
+.row .t{font-family:var(--f-display);font-size:1.15rem}
+.row .who b{font-weight:500}
+.src,.newb{display:inline-block;font-size:.6rem;letter-spacing:.12em;text-transform:uppercase;padding:2px 6px;margin-left:6px;vertical-align:2px;border:1px solid var(--line);color:var(--muted)}
+.newb{background:var(--err);color:#fff;border-color:var(--err)}
+.row.new{background:#FDF6E9}
+.row.off{color:var(--muted)}
+.row.off .who b,.row.off .t{text-decoration:line-through}
+.row .note{color:var(--taupe-fonce);font-size:.85rem}
+.row .tel a{text-decoration:none;white-space:nowrap}
+.st{display:inline-block;font-size:.62rem;letter-spacing:.12em;text-transform:uppercase;padding:4px 8px;border:1px solid;white-space:nowrap}
+.st.confirmee{color:var(--ok);border-color:#A9C5AE;background:#F1F7F2}
+.st.attente{color:#8A5A12;border-color:#E2C58F;background:#FDF6E9}
+.st.arrivee{color:#fff;background:var(--taupe-fonce);border-color:var(--taupe-fonce)}
+.st.noshow{color:var(--err);border-color:#DCB1AA;background:#FCF5F3}
+.st.annulee,.st.refusee{color:var(--muted);border-color:var(--line)}
+.act{display:flex;gap:4px;flex-wrap:wrap;justify-content:flex-end}
+.act button{min-height:34px;padding:0 10px;border:1px solid var(--line);background:var(--blanc);font-size:.66rem;letter-spacing:.1em;text-transform:uppercase;cursor:pointer}
+.act button:hover{border-color:var(--encre)}
+.act button.pri{background:var(--encre);color:#fff;border-color:var(--encre)}
+.empty{padding:22px;color:var(--muted);font-size:.92rem}
+@media (max-width:980px){
+  .row.rh{display:none}
+  .row{grid-template-columns:54px minmax(0,1fr) auto;grid-template-areas:"t who n" "t tel stc" "t note note" "act act act";row-gap:6px;padding:14px 16px}
+  .row .t{grid-area:t;align-self:start}.row .who{grid-area:who}.row .n{grid-area:n;text-align:right}
+  .row .tel{grid-area:tel}.row .stc{grid-area:stc;text-align:right}.row .note{grid-area:note}.row .act{grid-area:act;justify-content:flex-start}
+  .row .note:empty{display:none}
+  .svc-h,.tl{padding-inline:16px}.legend{padding-inline:16px}
+}
+.closed{background:var(--blanc);border:1px solid var(--line);margin-top:22px;padding:44px 24px;text-align:center}
+.closed h2{font-size:1.8rem;margin-bottom:10px}
+.foot{margin-top:26px}
+
+/* ===== Fonctionnement ===== */
+.how-h{max-width:760px}
+.how-h h1{font-size:clamp(2.1rem,4vw,3.3rem);margin:12px 0 14px}
+.how{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:34px}
+.how>section,.box{background:var(--blanc);border:1px solid var(--line);padding:26px 28px}
+.how h2,.box h2{font-size:1.6rem;margin-bottom:6px}
+.how ol{list-style:none;counter-reset:s;padding:0;margin:16px 0 0}
+.how li{counter-increment:s;padding:14px 0 14px 54px;position:relative;border-top:1px solid var(--line)}
+.how li::before{content:counter(s,decimal-leading-zero);position:absolute;left:0;top:12px;font-family:var(--f-display);font-size:1.5rem;color:var(--taupe)}
+.how li b{font-weight:500}
+.boxes{display:grid;grid-template-columns:1fr 1fr;gap:22px;margin-top:22px}
+.box ul{padding-left:18px;margin:14px 0 0}
+.box li{margin:6px 0}
+.box.dash{border-style:dashed;background:var(--ivoire)}
+.svcs-t{width:100%;border-collapse:collapse;margin-top:14px;font-size:.9rem}
+.svcs-t th,.svcs-t td{text-align:left;padding:8px 6px;border-top:1px solid var(--line)}
+.svcs-t th{font-weight:500}
+@media (max-width:900px){.how,.boxes{grid-template-columns:1fr}.how>section,.box{padding:22px 18px}}
+
+/* ===== Fenêtres ===== */
+dialog{border:1px solid var(--line);padding:0;width:min(680px,calc(100% - 20px));max-height:calc(100dvh - 30px);background:var(--blanc);color:var(--encre)}
+dialog::backdrop{background:rgba(31,26,22,.5)}
+dialog form{display:flex;flex-direction:column;max-height:calc(100dvh - 32px)}
+.dh{display:flex;justify-content:space-between;align-items:center;padding:18px 22px;border-bottom:1px solid var(--line)}
+.dh h2{font-size:1.5rem}
+.x{border:0;background:none;font-size:1.6rem;cursor:pointer;line-height:1;padding:4px 8px}
+.db{padding:20px 22px;overflow-y:auto;display:grid;gap:16px}
+.df{display:flex;gap:8px;justify-content:flex-end;flex-wrap:wrap;padding:14px 22px;border-top:1px solid var(--line);background:var(--ivoire)}
+.df .sp{margin-right:auto}
+fieldset{border:1px solid var(--line);padding:14px 16px 16px;margin:0;display:grid;gap:12px}
+legend{font-size:.68rem;letter-spacing:.18em;text-transform:uppercase;color:var(--taupe);padding:0 6px;font-weight:500}
+.fl{display:grid;grid-template-columns:1fr 150px;gap:12px;align-items:center;font-size:.92rem}
+.fl input,.fl select{min-height:40px;padding:6px 10px}
+@media (max-width:520px){.fl{grid-template-columns:1fr}}
+.jt{width:100%;border-collapse:collapse;font-size:.88rem}
+.jt th{text-align:left;font-weight:500;padding:6px 4px;white-space:nowrap}
+.jt td{padding:6px 4px;border-top:1px solid var(--line)}
+.jt .cell{display:flex;gap:6px;align-items:center;flex-wrap:wrap}
+.jt input[type=time]{min-height:34px;border:1px solid var(--line);padding:2px 6px;width:92px}
+.jt input[type=time]:disabled{opacity:.35}
+.ferm{display:flex;gap:6px;flex-wrap:wrap}
+.ferm button{border:1px solid var(--line);background:var(--lin);padding:6px 10px;font-size:.8rem;cursor:pointer}
+
+.toast{position:fixed;left:50%;bottom:22px;transform:translate(-50%,30px);opacity:0;background:var(--encre);color:#fff;padding:13px 20px;font-size:.88rem;max-width:calc(100% - 28px);z-index:60;transition:opacity .25s,transform .25s;pointer-events:none;text-align:center}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<header class="top">
+  <div class="in">
+    <a class="logo" href="/">L'Authentique</a>
+    <span class="draft">Brouillon · démo réservation</span>
+    <nav class="tabs" role="tablist" aria-label="Vues de la démo">
+      <button type="button" role="tab" data-view="client" aria-selected="true">Côté client</button>
+      <button type="button" role="tab" data-view="restaurant" aria-selected="false">Côté restaurant<span class="bdg" id="bdg" hidden>0</span></button>
+      <button type="button" role="tab" data-view="fonctionnement" aria-selected="false">Comment ça marche</button>
+    </nav>
+  </div>
+</header>
+
+<main>
+<!-- ================= CÔTÉ CLIENT ================= -->
+<section id="v-client" role="tabpanel" aria-label="Côté client">
+  <div class="wrap client">
+    <div class="intro">
+      <p class="label">Réservation en ligne</p>
+      <h1>Réservez votre table</h1>
+      <p class="lead">De 2 à 10 personnes, en moins d’une minute. Confirmation immédiate par SMS et par e-mail.</p>
+      <ul class="facts">
+        <li><span class="label">Adresse</span><span>1 Rue Labouche, 31100 Toulouse</span></li>
+        <li><span class="label">Horaires</span><span class="hor" id="cHor"></span></li>
+        <li><span class="label">Groupes</span><span>Plus de 10 personnes ou privatisation : <a href="tel:+33531611691" class="telA">05 31 61 16 91</a></span></li>
+      </ul>
+      <p class="small">Viandes 100 % Halal · 1re panière de pain offerte</p>
+    </div>
+
+    <div class="card" id="booking">
+      <form id="bkForm" novalidate>
+        <div class="step">
+          <h2><span class="num">01</span>Combien de personnes&nbsp;?</h2>
+          <div class="pax" id="pax"></div>
+          <p class="hint" id="paxHint"></p>
+        </div>
+        <div class="step">
+          <h2><span class="num">02</span>Quel jour&nbsp;?</h2>
+          <div class="days" id="days"></div>
+        </div>
+        <div class="step">
+          <h2><span class="num">03</span>À quelle heure&nbsp;?</h2>
+          <div id="slots"></div>
+        </div>
+        <div class="step">
+          <h2><span class="num">04</span>Vos coordonnées</h2>
+          <div class="grid2">
+            <label class="field"><span>Prénom</span><input id="fPrenom" autocomplete="given-name"><em class="msg">Indiquez votre prénom.</em></label>
+            <label class="field"><span>Nom</span><input id="fNom" autocomplete="family-name"><em class="msg">Indiquez votre nom.</em></label>
+            <label class="field"><span>Téléphone</span><input id="fTel" type="tel" inputmode="tel" autocomplete="tel" placeholder="06 12 34 56 78"><em class="msg">Numéro à 10 chiffres, pour le SMS de confirmation.</em></label>
+            <label class="field"><span>E-mail</span><input id="fEmail" type="email" inputmode="email" autocomplete="email" placeholder="vous@exemple.fr"><em class="msg">Adresse e-mail invalide.</em></label>
+            <label class="field"><span>Occasion</span>
+              <select id="fOcc"><option value="">Aucune en particulier</option><option>Anniversaire</option><option>Repas en amoureux</option><option>Repas d’affaires</option><option>Fête de famille</option></select>
+            </label>
+            <label class="field"><span>Demande particulière</span><input id="fNote" placeholder="Chaise haute, allergie, table au calme…"></label>
+            <label class="ck full"><input type="checkbox" id="fRappel" checked> <span>Me rappeler ma réservation par SMS la veille</span></label>
+          </div>
+          <p class="legal">Vos coordonnées servent uniquement à gérer votre réservation. Vous pouvez modifier ou annuler à tout moment depuis le lien reçu par SMS et e-mail.</p>
+        </div>
+        <div class="sum">
+          <p id="sumTxt"></p>
+          <button class="btn dark" type="submit">Confirmer la réservation</button>
+          <p class="err" id="bkErr" role="alert"></p>
+        </div>
+      </form>
+
+      <div class="done" id="done" hidden>
+        <div class="check" aria-hidden="true" id="dIcon">✓</div>
+        <p class="label" id="dStatus">Réservation confirmée</p>
+        <h2 id="dTitle"></h2>
+        <dl class="recap" id="dRecap"></dl>
+        <p class="msgs" id="dMsg"></p>
+        <div class="sms" id="dSms"></div>
+        <div class="btns">
+          <button class="btn dark" type="button" id="dResto">Voir côté restaurant →</button>
+          <button class="btn" type="button" id="dNew">Nouvelle réservation</button>
+        </div>
+        <p class="small">Pour modifier ou annuler : lien dans le SMS et l’e-mail, ou au <a href="tel:+33531611691">05 31 61 16 91</a>.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ================= CÔTÉ RESTAURANT ================= -->
+<section id="v-resto" role="tabpanel" aria-label="Côté restaurant" hidden>
+  <div class="wrap">
+    <div class="rhead">
+      <div>
+        <p class="label">Espace restaurateur · planning du jour</p>
+        <h1 id="rDate"></h1>
+      </div>
+      <div class="rnav">
+        <button class="btn sm" type="button" id="rPrev" aria-label="Jour précédent">‹</button>
+        <button class="btn sm" type="button" id="rToday">Aujourd’hui</button>
+        <button class="btn sm" type="button" id="rNext" aria-label="Jour suivant">›</button>
+        <input type="date" id="rPick" aria-label="Choisir une date">
+      </div>
+    </div>
+    <div class="ractions">
+      <button class="btn dark sm" type="button" id="rAdd">+ Réservation par téléphone</button>
+      <button class="btn sm" type="button" id="rClose">Fermer ce jour</button>
+      <button class="btn sm" type="button" id="rSet">Réglages : services et places</button>
+    </div>
+    <div class="kpis" id="kpis"></div>
+    <div id="svcs"></div>
+    <p class="small foot">Démo : les réservations sont enregistrées dans ce navigateur uniquement, aucun SMS ni e-mail n’est réellement envoyé. Les réservations d’exemple sont fictives.</p>
+  </div>
+</section>
+
+<!-- ================= FONCTIONNEMENT ================= -->
+<section id="v-how" role="tabpanel" aria-label="Comment ça marche" hidden>
+  <div class="wrap">
+    <div class="how-h">
+      <p class="label">Présentation</p>
+      <h1>Comment fonctionne la réservation</h1>
+      <p class="lead" style="max-width:60ch">Le client réserve seul, 24 h/24, uniquement sur les créneaux encore libres. Le restaurant voit tout sur un seul planning, y compris les réservations prises au téléphone, et ne dépasse jamais sa capacité.</p>
+    </div>
+    <div class="how">
+      <section>
+        <p class="label">Pour le client</p>
+        <h2>Réserver en 4 étapes</h2>
+        <ol>
+          <li><b>Il clique sur « Réserver »</b> depuis le site, sur téléphone comme sur ordinateur.</li>
+          <li><b>Il choisit le nombre de personnes</b> (2 à 10), puis le jour. Les jours de fermeture et les jours complets sont grisés.</li>
+          <li><b>Il choisit l’heure</b> parmi les créneaux encore disponibles du midi ou du soir. Un créneau plein affiche « complet ».</li>
+          <li><b>Il laisse son nom, son téléphone et son e-mail</b>, avec une demande s’il le souhaite : anniversaire, chaise haute, allergie…</li>
+          <li><b>Il reçoit tout de suite la confirmation</b> par SMS et e-mail, avec un lien pour modifier ou annuler. La veille, un SMS de rappel limite les tables vides.</li>
+        </ol>
+      </section>
+      <section>
+        <p class="label">Pour le restaurant</p>
+        <h2>Tout sur un seul planning</h2>
+        <ol>
+          <li><b>Chaque réservation arrive dans l’espace restaurateur</b>, sur téléphone, tablette ou PC, avec une alerte e-mail.</li>
+          <li><b>Le planning du jour</b> montre le midi et le soir : couverts réservés, remplissage de chaque créneau, liste des clients avec téléphone et notes.</li>
+          <li><b>Les grands groupes arrivent « en attente »</b> : le restaurant valide ou refuse en un clic, et le client est prévenu.</li>
+          <li><b>Les réservations prises au téléphone</b> sont saisies dans le même outil. Une seule liste, donc aucune double réservation.</li>
+          <li><b>Pendant le service</b>, on pointe « Arrivé » ou « No-show ». Congés ou privatisation : on ferme une journée en un clic.</li>
+        </ol>
+      </section>
+    </div>
+    <div class="boxes">
+      <section class="box">
+        <p class="label">Règles de disponibilité · réglables</p>
+        <h2>Services et places</h2>
+        <ul id="howRules"></ul>
+        <table class="svcs-t" id="howSvcs"></table>
+      </section>
+      <section class="box dash">
+        <p class="label">Après validation du client</p>
+        <h2>Ce qu’il reste à brancher</h2>
+        <ul>
+          <li>Installation sur WordPress : module de réservation et espace restaurateur protégé par mot de passe.</li>
+          <li>Envoi réel des e-mails et des SMS de confirmation et de rappel (service SMS payant à l’usage).</li>
+          <li>Bouton « Réserver » du site relié à ce module, le téléphone restant affiché pour les groupes.</li>
+          <li>Réglages définitifs avec le restaurant : nombre de tables, couverts par créneau, délais.</li>
+        </ul>
+        <p class="small" style="margin-top:14px">Dans cette démo, tout fonctionne sauf l’envoi des SMS et e-mails, et les données restent dans le navigateur.</p>
+      </section>
+    </div>
+  </div>
+</section>
+</main>
+
+<!-- Réservation par téléphone -->
+<dialog id="dlgAdd" aria-labelledby="addT">
+  <form id="addForm" novalidate>
+    <div class="dh"><h2 id="addT">Réservation par téléphone</h2><button type="button" class="x" data-close aria-label="Fermer">×</button></div>
+    <div class="db">
+      <p class="small" id="addDay"></p>
+      <label class="field"><span>Service et heure</span><select id="aSlot"></select></label>
+      <div class="grid2">
+        <label class="field"><span>Personnes</span><input id="aN" type="number" min="1" max="40" value="2" inputmode="numeric"></label>
+        <label class="field"><span>Téléphone</span><input id="aTel" type="tel" inputmode="tel" placeholder="06 12 34 56 78"></label>
+      </div>
+      <label class="field"><span>Nom du client</span><input id="aNom" placeholder="Ex. : Karim Benali"><em class="msg">Indiquez le nom du client.</em></label>
+      <label class="field"><span>Note</span><input id="aNote" placeholder="Anniversaire, chaise haute…"></label>
+      <p class="hint warn" id="aWarn" hidden></p>
+    </div>
+    <div class="df">
+      <button type="button" class="btn sm" data-close>Annuler</button>
+      <button type="submit" class="btn dark sm">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<!-- Réglages -->
+<dialog id="dlgSet" aria-labelledby="setT">
+  <form id="setForm" novalidate>
+    <div class="dh"><h2 id="setT">Réglages des réservations</h2><button type="button" class="x" data-close aria-label="Fermer">×</button></div>
+    <div class="db">
+      <fieldset>
+        <legend>Capacité</legend>
+        <label class="fl">Couverts maximum par créneau <input type="number" id="sCapSlot" min="1" max="200"></label>
+        <label class="fl">Couverts maximum, service du midi <input type="number" id="sCapMidi" min="1" max="500"></label>
+        <label class="fl">Couverts maximum, service du soir <input type="number" id="sCapSoir" min="1" max="500"></label>
+      </fieldset>
+      <fieldset>
+        <legend>Règles</legend>
+        <label class="fl">Intervalle entre deux créneaux
+          <select id="sPas"><option value="15">15 minutes</option><option value="30">30 minutes</option></select></label>
+        <label class="fl">Validation manuelle à partir de
+          <select id="sManuel"><option value="6">6 personnes</option><option value="7">7 personnes</option><option value="8">8 personnes</option><option value="9">9 personnes</option><option value="10">10 personnes</option><option value="99">Jamais</option></select></label>
+        <label class="fl">Réservation en ligne jusqu’à
+          <select id="sDelai"><option value="30">30 min avant</option><option value="60">1 h avant</option><option value="120">2 h avant</option><option value="240">4 h avant</option></select></label>
+        <label class="fl">Réservations ouvertes sur
+          <select id="sHorizon"><option value="14">14 jours</option><option value="30">30 jours</option><option value="60">60 jours</option></select></label>
+      </fieldset>
+      <fieldset>
+        <legend>Services par jour · premier et dernier créneau</legend>
+        <table class="jt"><tbody id="sJours"></tbody></table>
+      </fieldset>
+      <fieldset>
+        <legend>Fermetures exceptionnelles</legend>
+        <div class="ferm" id="sFerm"></div>
+        <p class="small">Pour fermer une journée : bouton « Fermer ce jour » sur le planning.</p>
+      </fieldset>
+    </div>
+    <div class="df">
+      <button type="button" class="btn sm sp" id="sReset">Réinitialiser la démo</button>
+      <button type="button" class="btn sm" data-close>Annuler</button>
+      <button type="submit" class="btn dark sm">Enregistrer</button>
+    </div>
+  </form>
+</dialog>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script src="../carte.js"></script>
+<script>
+(function(){
+'use strict';
+var R = window.RESTO || {};
+if (!R.creneaux) R.creneaux = { 0: [], 1: [['12:00','14:00'],['19:30','22:00']], 2: [['12:00','14:00'],['19:30','22:00']], 3: [['12:00','14:00'],['19:30','22:00']], 4: [['12:00','14:00'],['19:30','22:00']], 5: [['19:30','23:15']], 6: [['19:30','23:15']] };
+if (!R.horaires) R.horaires = [{ jours:'Lundi', services:['12:00–14:30','19:30–22:30'] },{ jours:'Mardi', services:['12:00–14:30','19:30–22:30'] },{ jours:'Mercredi', services:['12:00–14:30','19:30–22:30'] },{ jours:'Jeudi', services:['12:00–14:30','19:30–22:30'] },{ jours:'Vendredi', services:['19:30–00:00'] },{ jours:'Samedi', services:['19:30–00:00'] },{ jours:'Dimanche', services:[] }];
+var TEL = R.tel || '05 31 61 16 91', TELH = R.telHref || '+33531611691';
+var MIN = (R.reservation && R.reservation.min) || 2, MAX = (R.reservation && R.reservation.max) || 10;
+var KEY = 'authentique-resa-demo-v1';
+
+/* ---------- Outils ---------- */
+function $(s, el){ return (el || document).querySelector(s); }
+function $$(s, el){ return Array.prototype.slice.call((el || document).querySelectorAll(s)); }
+function pad(n){ return String(n).padStart(2, '0'); }
+function iso(d){ return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+function parse(s){ var a = s.split('-').map(Number); return new Date(a[0], a[1] - 1, a[2]); }
+function addDays(d, n){ return new Date(d.getFullYear(), d.getMonth(), d.getDate() + n); }
+function toMin(t){ var a = t.split(':').map(Number); return a[0] * 60 + a[1]; }
+function toT(m){ return pad(Math.floor(m / 60) % 24) + ':' + pad(m % 60); }
+function today(){ var d = new Date(); return new Date(d.getFullYear(), d.getMonth(), d.getDate()); }
+function cap1(s){ return s.charAt(0).toUpperCase() + s.slice(1); }
+function hfr(t){ if (t === '00:00' || t === '24:00') return 'minuit'; var a = t.split(':'); return Number(a[0]) + 'h' + (a[1] === '00' ? '' : a[1]); }
+function esc(s){ return String(s == null ? '' : s).replace(/[&<>"']/g, function(c){ return {'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]; }); }
+var JOURS = ['dimanche','lundi','mardi','mercredi','jeudi','vendredi','samedi'];
+var JC = ['Dim.','Lun.','Mar.','Mer.','Jeu.','Ven.','Sam.'];
+var MOIS = ['janvier','février','mars','avril','mai','juin','juillet','août','septembre','octobre','novembre','décembre'];
+var MC = ['janv.','févr.','mars','avr.','mai','juin','juil.','août','sept.','oct.','nov.','déc.'];
+function longDate(ds){ var d = parse(ds); return cap1(JOURS[d.getDay()]) + ' ' + d.getDate() + ' ' + MOIS[d.getMonth()]; }
+function fmtTel(raw){
+  var t = String(raw || '').replace(/[\s.\-]/g, '');
+  if (/^\+33\d{9}$/.test(t)) t = '0' + t.slice(3);
+  return /^0\d{9}$/.test(t) ? t.replace(/(\d{2})(?=\d)/g, '$1 ') : String(raw || '').trim();
+}
+function mulberry32(a){ return function(){ a |= 0; a = a + 0x6D2B79F5 | 0; var t = Math.imul(a ^ a >>> 15, 1 | a); t = t + Math.imul(t ^ t >>> 7, 61 | t) ^ t; return ((t ^ t >>> 14) >>> 0) / 4294967296; }; }
+var ST = { confirmee:'Confirmée', attente:'En attente', arrivee:'Arrivée', noshow:'No-show', annulee:'Annulée', refusee:'Refusée' };
+function ACTIVE(r){ return r.statut !== 'annulee' && r.statut !== 'refusee'; }
+
+/* ---------- Données ---------- */
+function defaultSettings(){
+  var jours = {};
+  for (var d = 0; d < 7; d++){
+    var cr = (R.creneaux && R.creneaux[d]) || [], j = { midi: null, soir: null };
+    cr.forEach(function(s){ if (toMin(s[0]) < 16 * 60) j.midi = [s[0], s[1]]; else j.soir = [s[0], s[1]]; });
+    jours[d] = j;
+  }
+  return { pas: 15, capSlot: 12, capMidi: 45, capSoir: 55, manuel: 8, delai: 60, horizon: 30, jours: jours, fermetures: [] };
+}
+var S;
+function save(){ try { localStorage.setItem(KEY, JSON.stringify(S)); } catch (e) {} }
+function load(){
+  try {
+    var s = JSON.parse(localStorage.getItem(KEY));
+    if (s && s.settings && Array.isArray(s.resas) && s.seedDay === iso(today())) return s;
+  } catch (e) {}
+  return fresh();
+}
+function fresh(){
+  var s = { settings: defaultSettings(), resas: [], seq: 2400, seedDay: iso(today()) };
+  var prev = S; S = s; seed(); S = prev || s;
+  return s;
+}
+
+function slotList(span, pas){
+  if (!span) return [];
+  var a = toMin(span[0]), b = toMin(span[1]), out = [];
+  if (b < a) b += 1440;
+  for (var m = a; m <= b; m += pas) out.push(toT(m));
+  return out;
+}
+function services(ds){
+  var st = S.settings, list = [];
+  if (st.fermetures.indexOf(ds) > -1) return { ferme: true, except: true, list: list };
+  var j = st.jours[parse(ds).getDay()] || {};
+  if (j.midi) list.push({ key: 'midi', nom: 'Midi', span: j.midi, cap: st.capMidi });
+  if (j.soir) list.push({ key: 'soir', nom: 'Soir', span: j.soir, cap: st.capSoir });
+  return { ferme: list.length === 0, except: false, list: list };
+}
+function couverts(list){ return list.filter(ACTIVE).reduce(function(a, r){ return a + r.n; }, 0); }
+function resasOf(ds, svc){ return S.resas.filter(function(r){ return r.date === ds && (!svc || r.svc === svc); }); }
+function slotBooked(ds, svc, t){ return couverts(S.resas.filter(function(r){ return r.date === ds && r.svc === svc && r.time === t; })); }
+function slotState(ds, svc, t, n){
+  var st = S.settings, sv = services(ds).list.filter(function(x){ return x.key === svc; })[0];
+  if (!sv) return 'closed';
+  var d = parse(ds), m = toMin(t);
+  var when = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(m / 60), m % 60);
+  if (when - new Date() < st.delai * 60000) return 'past';
+  if (slotBooked(ds, svc, t) + n > st.capSlot) return 'full';
+  if (couverts(resasOf(ds, svc)) + n > sv.cap) return 'full';
+  return 'ok';
+}
+
+/* Réservations d'exemple (fictives) */
+function seed(){
+  var st = S.settings, rnd = mulberry32(Number(iso(today()).replace(/-/g, '')));
+  var P = ['Sophie','Karim','Julie','Yanis','Camille','Nadia','Thomas','Inès','Lucas','Sarah','Mehdi','Claire','Antoine','Leïla','Hugo','Amel','Paul','Myriam','Rayan','Élodie','Samir','Laura','Bilal','Manon'];
+  var N = ['Martin','Bernard','Dubois','Haddad','Benali','Moreau','Laurent','Garcia','Rossi','Lefèvre','Mansouri','Roux','Fontaine','Chevalier','Amrani','Girard','Bonnet','Mercier','Ferrari','Khelifi','Blanc','Guérin','Morel','Faure'];
+  var NOTES = ['', '', '', '', '', '', 'Anniversaire', 'Chaise haute', 'Allergie fruits à coque', 'Table au calme', 'Repas d’affaires', 'Sans gluten si possible', 'Fête de famille'];
+  var SIZES = [2,2,2,2,2,2,3,3,4,4,4,5,6,2,4,8,2,3];
+  var t0 = today(), now = new Date();
+  function pick(a){ return a[Math.floor(rnd() * a.length)]; }
+  function tel(){ return (rnd() < .5 ? '06' : '07') + ' ' + [0,0,0,0].map(function(){ return pad(Math.floor(rnd() * 100)); }).join(' '); }
+  for (var i = -2; i <= 21; i++){
+    var d = addDays(t0, i), ds = iso(d), dow = d.getDay();
+    services(ds).list.forEach(function(sv){
+      var slots = slotList(sv.span, st.pas);
+      var busy = (dow === 5 || dow === 6) ? .95 : (dow === 4 ? .78 : .62);
+      var decay = i <= 0 ? 1 : i <= 3 ? .85 : i <= 7 ? .6 : i <= 14 ? .35 : .15;
+      var target = Math.round(sv.cap * busy * decay * (.78 + rnd() * .3));
+      var tot = 0, guard = 0;
+      while (tot < target && guard++ < 300){
+        var n = pick(SIZES);
+        var u = (rnd() + rnd() + rnd()) / 3;            /* pic au milieu du service */
+        var t = slots[Math.min(slots.length - 1, Math.floor(u * slots.length * .85))];
+        if (slotBooked(ds, sv.key, t) + n > st.capSlot || tot + n > sv.cap) continue;
+        var m = toMin(t), when = new Date(d.getFullYear(), d.getMonth(), d.getDate(), Math.floor(m / 60), m % 60);
+        var statut = 'confirmee';
+        if (when < now) statut = rnd() < .06 ? 'noshow' : 'arrivee';
+        else if (n >= st.manuel) statut = 'attente';
+        else if (rnd() < .04) statut = 'annulee';
+        S.resas.push({ id: ++S.seq, date: ds, svc: sv.key, time: t, n: n, prenom: pick(P), nom: pick(N), tel: tel(), email: '', note: pick(NOTES), rappel: true, source: rnd() < .3 ? 'tel' : 'site', statut: statut, nouveau: false, cree: 0 });
+        if (statut !== 'annulee') tot += n;
+      }
+    });
+  }
+}
+
+/* ---------- Vue client ---------- */
+var C = { n: 2, date: null, svc: null, time: null };
+
+function horairesHtml(){
+  var H = R.horaires || [], groups = [];
+  function fmt(s){ return s.length ? s.map(function(x){ var p = x.split('–'); return hfr(p[0]) + ' – ' + hfr(p[1]); }).join(' · ') : 'fermé'; }
+  H.forEach(function(h){
+    var f = fmt(h.services), g = groups[groups.length - 1];
+    if (g && g.f === f) g.to = h.jours; else groups.push({ from: h.jours, to: null, f: f });
+  });
+  return groups.map(function(g){ return '<span><b style="font-weight:500">' + g.from + (g.to ? ' – ' + g.to : '') + '</b> : ' + g.f + '</span>'; }).join('');
+}
+function dayAvail(ds){
+  var sv = services(ds);
+  if (sv.ferme) return 'ferme';
+  var ok = sv.list.some(function(s){ return slotList(s.span, S.settings.pas).some(function(t){ return slotState(ds, s.key, t, C.n) === 'ok'; }); });
+  return ok ? 'ok' : 'complet';
+}
+function renderClient(){
+  $('#cHor').innerHTML = horairesHtml();
+  if (!C.date || dayAvail(C.date) !== 'ok'){
+    C.date = null;
+    for (var i = 0; i < S.settings.horizon; i++){ var ds = iso(addDays(today(), i)); if (dayAvail(ds) === 'ok'){ C.date = ds; break; } }
+  }
+  if (C.time && (!C.date || slotState(C.date, C.svc, C.time, C.n) !== 'ok')){ C.time = null; C.svc = null; }
+  /* personnes */
+  var h = '';
+  for (var n = MIN; n <= MAX; n++) h += '<button type="button" class="chip" data-n="' + n + '" aria-pressed="' + (C.n === n) + '">' + n + '</button>';
+  $('#pax').innerHTML = h;
+  var m = S.settings.manuel;
+  $('#paxHint').innerHTML = (C.n >= m ? '<span style="color:#8A5A12">À partir de ' + m + ' personnes, le restaurant valide votre demande et vous confirme par SMS.</span> ' : '') +
+    'Plus de ' + MAX + ' personnes&nbsp;? Appelez-nous au <a href="tel:' + TELH + '">' + TEL + '</a>.';
+  /* jours */
+  h = '';
+  for (var k = 0; k < S.settings.horizon; k++){
+    var d = addDays(today(), k), dss = iso(d), a = dayAvail(dss);
+    var lab = k === 0 ? 'Auj.' : k === 1 ? 'Dem.' : JC[d.getDay()];
+    h += '<button type="button" class="chip day" data-d="' + dss + '" aria-pressed="' + (C.date === dss) + '"' + (a !== 'ok' ? ' disabled' : '') +
+      ' aria-label="' + longDate(dss) + (a === 'ferme' ? ', fermé' : a === 'complet' ? ', complet' : '') + '"><span class="dw">' + lab + '</span><b>' + d.getDate() + '</b><span class="dm">' +
+      (a === 'ferme' ? 'Fermé' : a === 'complet' ? 'Complet' : MC[d.getMonth()]) + '</span></button>';
+  }
+  $('#days').innerHTML = h;
+  /* créneaux */
+  var el = $('#slots');
+  if (!C.date){ el.innerHTML = '<p class="hint">Aucun créneau disponible pour ' + C.n + ' personnes. Appelez-nous au <a href="tel:' + TELH + '">' + TEL + '</a>.</p>'; }
+  else {
+    h = '';
+    services(C.date).list.forEach(function(s){
+      var vis = slotList(s.span, S.settings.pas).map(function(t){ return { t: t, st: slotState(C.date, s.key, t, C.n) }; }).filter(function(x){ return x.st !== 'past'; });
+      if (!vis.length) return;
+      var b = vis.map(function(x){
+        var on = C.svc === s.key && C.time === x.t;
+        return '<button type="button" class="chip slot" data-svc="' + s.key + '" data-t="' + x.t + '" aria-pressed="' + on + '"' + (x.st !== 'ok' ? ' disabled' : '') + '>' + hfr(x.t) + (x.st === 'full' ? '<small>complet</small>' : '') + '</button>';
+      }).join('');
+      var full = vis.every(function(x){ return x.st !== 'ok'; });
+      h += '<div class="svcpick"><p class="label">' + s.nom + '<span>' + longDate(C.date) + '</span></p><div class="slots">' + b + '</div>' +
+        (full ? '<p class="hint">Service complet. Appelez-nous pour la liste d’attente : <a href="tel:' + TELH + '">' + TEL + '</a>.</p>' : '') + '</div>';
+    });
+    el.innerHTML = h || '<p class="hint">Plus de créneau disponible ce jour-là.</p>';
+  }
+  /* récap */
+  $('#sumTxt').innerHTML = (C.date && C.time) ?
+    '<b>' + C.n + ' personnes</b> · ' + longDate(C.date) + ' · <b>' + hfr(C.time) + '</b>' :
+    'Choisissez le nombre de personnes, le jour et l’heure.';
+}
+
+$('#pax').addEventListener('click', function(e){ var b = e.target.closest('[data-n]'); if (!b) return; C.n = Number(b.dataset.n); renderClient(); });
+$('#days').addEventListener('click', function(e){ var b = e.target.closest('[data-d]'); if (!b || b.disabled) return; C.date = b.dataset.d; C.time = null; C.svc = null; renderClient(); });
+$('#slots').addEventListener('click', function(e){ var b = e.target.closest('[data-t]'); if (!b || b.disabled) return; C.svc = b.dataset.svc; C.time = b.dataset.t; renderClient(); $('#bkErr').textContent = ''; });
+$$('#bkForm .field input').forEach(function(i){ i.addEventListener('input', function(){ i.closest('.field').classList.remove('bad'); }); });
+
+$('#bkForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var err = $('#bkErr'); err.textContent = '';
+  if (!C.date || !C.time){ err.textContent = 'Choisissez un jour et une heure.'; $('#slots').scrollIntoView({ behavior: 'smooth', block: 'center' }); return; }
+  var f = { prenom: $('#fPrenom').value.trim(), nom: $('#fNom').value.trim(), tel: $('#fTel').value.trim(), email: $('#fEmail').value.trim(), occ: $('#fOcc').value, note: $('#fNote').value.trim(), rappel: $('#fRappel').checked };
+  var bad = [], t = f.tel.replace(/[\s.\-]/g, '');
+  if (!f.prenom) bad.push('fPrenom');
+  if (!f.nom) bad.push('fNom');
+  if (!/^(0[1-9]\d{8}|\+33[1-9]\d{8})$/.test(t)) bad.push('fTel');
+  if (!/^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/.test(f.email)) bad.push('fEmail');
+  if (bad.length){ bad.forEach(function(id){ $('#' + id).closest('.field').classList.add('bad'); }); err.textContent = 'Vérifiez les champs en rouge.'; $('#' + bad[0]).focus(); return; }
+  if (slotState(C.date, C.svc, C.time, C.n) !== 'ok'){ err.textContent = 'Ce créneau vient d’être pris. Choisissez-en un autre.'; renderClient(); return; }
+  var r = { id: ++S.seq, date: C.date, svc: C.svc, time: C.time, n: C.n, prenom: f.prenom, nom: f.nom, tel: fmtTel(t), email: f.email,
+    note: [f.occ, f.note].filter(Boolean).join(' · '), rappel: f.rappel, source: 'site', statut: C.n >= S.settings.manuel ? 'attente' : 'confirmee', nouveau: true, cree: Date.now() };
+  S.resas.push(r); save(); showDone(r); updateBadge();
+});
+
+var lastResa = null;
+function showDone(r){
+  lastResa = r;
+  var wait = r.statut === 'attente';
+  $('#bkForm').hidden = true; $('#done').hidden = false;
+  $('#done').classList.toggle('wait', wait);
+  $('#dIcon').textContent = wait ? '…' : '✓';
+  $('#dStatus').textContent = wait ? 'Demande envoyée · en attente de validation' : 'Réservation confirmée';
+  $('#dTitle').textContent = 'À ' + longDate(r.date).toLowerCase() + ', ' + r.prenom;
+  $('#dRecap').innerHTML = '<div><dt>Date</dt><dd>' + longDate(r.date) + '</dd></div><div><dt>Heure</dt><dd>' + hfr(r.time) + '</dd></div><div><dt>Personnes</dt><dd>' + r.n + '</dd></div><div><dt>N° de réservation</dt><dd>' + r.id + '</dd></div>';
+  $('#dMsg').textContent = wait ?
+    'Pour les groupes, le restaurant confirme chaque demande. Vous recevrez un SMS dès qu’elle est validée.' :
+    'Un SMS et un e-mail de confirmation viennent de vous être envoyés.' + (r.rappel ? ' Vous recevrez un rappel par SMS la veille.' : '');
+  $('#dSms').innerHTML = '<span class="label">Aperçu du SMS envoyé</span>' + (wait ?
+    'L’Authentique : nous avons bien reçu votre demande pour ' + r.n + ' pers. le ' + longDate(r.date).toLowerCase() + ' à ' + hfr(r.time) + '. Confirmation très vite par SMS.' :
+    'L’Authentique : table réservée pour ' + r.n + ' pers. le ' + longDate(r.date).toLowerCase() + ' à ' + hfr(r.time) + '. N° ' + r.id + '. Modifier ou annuler : lien personnel. À bientôt !');
+  $('#booking').scrollIntoView({ behavior: 'smooth', block: 'start' });
+}
+$('#dNew').addEventListener('click', function(){
+  $('#bkForm').reset(); $('#fRappel').checked = true; C.time = null; C.svc = null;
+  $('#done').hidden = true; $('#bkForm').hidden = false; renderClient();
+});
+$('#dResto').addEventListener('click', function(){ if (lastResa) RD = lastResa.date; location.hash = 'restaurant'; });
+
+/* ---------- Vue restaurant ---------- */
+var RD = iso(today()), flashId = null;
+function rowHtml(r){
+  var A = { attente: [['valider','Valider','pri'],['refuser','Refuser']], confirmee: [['arrivee','Arrivé','pri'],['noshow','No-show'],['annuler','Annuler']],
+    arrivee: [['retour','Annuler l’arrivée']], noshow: [['retour','Rétablir']], annulee: [['retour','Rétablir']], refusee: [['retour','Rétablir']] }[r.statut] || [];
+  var hl = r.nouveau || r.id === flashId;
+  return '<div class="row' + (hl ? ' new' : '') + (ACTIVE(r) ? '' : ' off') + '" data-id="' + r.id + '">' +
+    '<span class="t">' + hfr(r.time) + '</span>' +
+    '<span class="who"><b>' + esc(r.prenom + ' ' + r.nom) + '</b><span class="src">' + (r.source === 'tel' ? 'Téléphone' : 'Site') + '</span>' + (r.nouveau ? '<span class="newb">Nouveau</span>' : '') + '</span>' +
+    '<span class="n">' + r.n + ' pers.</span>' +
+    '<span class="tel">' + (r.tel ? '<a href="tel:' + esc(r.tel.replace(/\s/g, '')) + '">' + esc(r.tel) + '</a>' : '<span class="small">—</span>') + '</span>' +
+    '<span class="note">' + esc(r.note || '') + '</span>' +
+    '<span class="stc"><span class="st ' + r.statut + '">' + ST[r.statut] + '</span></span>' +
+    '<span class="act">' + A.map(function(a){ return '<button type="button" data-act="' + a[0] + '"' + (a[2] ? ' class="pri"' : '') + '>' + a[1] + '</button>'; }).join('') + '</span></div>';
+}
+function svcBlock(s, all){
+  var st = S.settings;
+  var list = all.filter(function(r){ return r.svc === s.key; }).sort(function(a, b){ return toMin(a.time) - toMin(b.time) || a.id - b.id; });
+  var c = couverts(list), pct = Math.min(100, Math.round(c / s.cap * 100));
+  var tl = slotList(s.span, st.pas).map(function(t){
+    var b = couverts(list.filter(function(r){ return r.time === t; })), p = Math.min(100, b / st.capSlot * 100);
+    return '<div class="s' + (b >= st.capSlot ? ' full' : p >= 50 ? ' mid' : '') + '" title="' + hfr(t) + ' : ' + b + ' / ' + st.capSlot + ' couverts"><div class="b"><i style="height:' + p + '%"></i></div><span>' + t + '</span><em>' + b + '/' + st.capSlot + '</em></div>';
+  }).join('');
+  var rows = list.length ? list.map(rowHtml).join('') : '<p class="empty">Aucune réservation pour ce service pour l’instant.</p>';
+  return '<article class="svc"><header class="svc-h"><div><p class="label">Service</p><h2>' + s.nom + '</h2><p class="small">Créneaux de ' + hfr(s.span[0]) + ' à ' + hfr(s.span[1]) + ' · toutes les ' + st.pas + ' min · ' + st.capSlot + ' couverts max par créneau</p></div>' +
+    '<div class="svc-cnt"><p><b>' + c + '</b> / ' + s.cap + ' couverts</p><div class="fill" role="img" aria-label="Rempli à ' + pct + ' %"><i style="width:' + pct + '%"></i></div><p class="small">' + Math.max(0, s.cap - c) + ' places encore réservables en ligne</p></div></header>' +
+    '<div class="tl" aria-label="Remplissage par créneau">' + tl + '</div>' +
+    '<div class="legend"><span><i style="background:var(--taupe-clair)"></i>Places libres</span><span><i style="background:var(--taupe)"></i>Plus de la moitié</span><span><i style="background:var(--encre)"></i>Créneau complet (fermé en ligne)</span></div>' +
+    '<div class="rows"><div class="row rh"><span>Heure</span><span>Client</span><span>Pers.</span><span>Téléphone</span><span>Note</span><span>Statut</span><span></span></div>' + rows + '</div></article>';
+}
+function renderResto(){
+  var isToday = RD === iso(today());
+  $('#rDate').textContent = longDate(RD) + (isToday ? ' · aujourd’hui' : '');
+  $('#rPick').value = RD;
+  var sv = services(RD), st = S.settings;
+  $('#rClose').textContent = sv.except ? 'Rouvrir ce jour' : 'Fermer ce jour';
+  $('#rClose').hidden = sv.ferme && !sv.except;
+  $('#rAdd').disabled = sv.ferme;
+  var all = resasOf(RD), act = all.filter(ACTIVE);
+  var sm = sv.list.filter(function(s){ return s.key === 'midi'; })[0], ss = sv.list.filter(function(s){ return s.key === 'soir'; })[0];
+  var cm = couverts(all.filter(function(r){ return r.svc === 'midi'; })), cs = couverts(all.filter(function(r){ return r.svc === 'soir'; }));
+  var att = all.filter(function(r){ return r.statut === 'attente'; }).length;
+  function k(lab, val, sub, cls){ return '<div class="kpi' + (cls ? ' ' + cls : '') + '"><span class="label">' + lab + '</span><b>' + val + '</b><span class="small">' + sub + '</span></div>'; }
+  $('#kpis').innerHTML =
+    k('Réservations', act.length, act.filter(function(r){ return r.source === 'tel'; }).length + ' prises au téléphone') +
+    k('Couverts midi', sm ? cm : '—', sm ? 'sur ' + sm.cap + ' · ' + Math.round(cm / sm.cap * 100) + ' % rempli' : 'pas de service le midi') +
+    k('Couverts soir', ss ? cs : '—', ss ? 'sur ' + ss.cap + ' · ' + Math.round(cs / ss.cap * 100) + ' % rempli' : 'pas de service le soir') +
+    k('À valider', att, att ? 'groupes en attente de réponse' : 'rien en attente', att ? 'alert' : '');
+  if (sv.ferme){
+    $('#svcs').innerHTML = '<div class="closed"><p class="label">' + (sv.except ? 'Fermeture exceptionnelle' : 'Jour de fermeture') + '</p><h2>Pas de service ce jour-là</h2><p class="small">' +
+      (sv.except ? 'Ce jour apparaît « Fermé » sur le site : plus aucune réservation en ligne possible.' + (act.length ? ' Attention : ' + act.length + ' réservation(s) déjà prises à prévenir.' : '') : 'Le restaurant est fermé ce jour-là, les clients ne peuvent pas le choisir.') + '</p></div>' +
+      (sv.except && all.length ? '<article class="svc"><div class="rows">' + all.map(rowHtml).join('') + '</div></article>' : '');
+    return;
+  }
+  $('#svcs').innerHTML = sv.list.map(function(s){ return svcBlock(s, all); }).join('');
+}
+var MSG = {
+  valider: ['confirmee', 'Réservation validée · le client reçoit un SMS de confirmation'],
+  refuser: ['refusee', 'Demande refusée · le client est prévenu par SMS'],
+  arrivee: ['arrivee', 'Client arrivé'],
+  noshow: ['noshow', 'No-show enregistré'],
+  annuler: ['annulee', 'Réservation annulée · le créneau est de nouveau réservable en ligne'],
+  retour: ['confirmee', 'Statut rétabli : confirmée']
+};
+$('#svcs').addEventListener('click', function(e){
+  var b = e.target.closest('[data-act]'); if (!b) return;
+  var id = Number(b.closest('.row').dataset.id), r = S.resas.filter(function(x){ return x.id === id; })[0], m = MSG[b.dataset.act];
+  if (!r || !m) return;
+  r.statut = m[0]; r.nouveau = false; save(); renderResto(); renderClient(); renderHow(); toast(m[1]);
+});
+function go(n){ RD = iso(addDays(parse(RD), n)); renderResto(); }
+$('#rPrev').addEventListener('click', function(){ go(-1); });
+$('#rNext').addEventListener('click', function(){ go(1); });
+$('#rToday').addEventListener('click', function(){ RD = iso(today()); renderResto(); });
+$('#rPick').addEventListener('change', function(){ if (this.value) { RD = this.value; renderResto(); } });
+$('#rClose').addEventListener('click', function(){
+  var f = S.settings.fermetures, i = f.indexOf(RD);
+  if (i > -1){ f.splice(i, 1); toast('Jour rouvert à la réservation en ligne'); }
+  else { f.push(RD); f.sort(); toast('Jour fermé : il apparaît « Fermé » sur le site'); }
+  save(); renderResto(); renderClient(); renderHow();
+});
+
+/* Réservation par téléphone */
+var dlgAdd = $('#dlgAdd');
+$('#rAdd').addEventListener('click', function(){
+  var st = S.settings, o = '';
+  services(RD).list.forEach(function(s){
+    o += '<optgroup label="' + s.nom + '">';
+    slotList(s.span, st.pas).forEach(function(t){
+      var b = slotBooked(RD, s.key, t);
+      o += '<option value="' + s.key + '|' + t + '">' + s.nom + ' · ' + hfr(t) + ' (' + b + '/' + st.capSlot + (b >= st.capSlot ? ', complet' : '') + ')</option>';
+    });
+    o += '</optgroup>';
+  });
+  $('#aSlot').innerHTML = o;
+  $('#addDay').textContent = longDate(RD);
+  $('#addForm').reset(); $('#aN').value = 2; $('#aWarn').hidden = true;
+  $$('#addForm .field').forEach(function(f){ f.classList.remove('bad'); });
+  dlgAdd.showModal(); setTimeout(function(){ $('#aNom').focus(); }, 30);
+});
+function addWarn(){
+  var v = $('#aSlot').value.split('|'), n = Number($('#aN').value) || 0, st = S.settings, w = $('#aWarn');
+  var sv = services(RD).list.filter(function(s){ return s.key === v[0]; })[0];
+  if (!sv){ w.hidden = true; return; }
+  var over = slotBooked(RD, v[0], v[1]) + n > st.capSlot || couverts(resasOf(RD, v[0])) + n > sv.cap;
+  w.hidden = !over;
+  w.textContent = 'Attention : ce créneau dépasse la capacité prévue. Vous pouvez quand même l’enregistrer (le restaurant garde la main).';
+}
+$('#aSlot').addEventListener('change', addWarn);
+$('#aN').addEventListener('input', addWarn);
+$('#addForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var nom = $('#aNom').value.trim(), n = Math.max(1, Math.min(40, Number($('#aN').value) || 0)), v = $('#aSlot').value.split('|');
+  if (!nom){ $('#aNom').closest('.field').classList.add('bad'); $('#aNom').focus(); return; }
+  var p = nom.split(/\s+/);
+  var r = { id: ++S.seq, date: RD, svc: v[0], time: v[1], n: n, prenom: p.shift(), nom: p.join(' '), tel: fmtTel($('#aTel').value), email: '', note: $('#aNote').value.trim(), rappel: true, source: 'tel', statut: 'confirmee', nouveau: false, cree: Date.now() };
+  S.resas.push(r); flashId = r.id; save(); dlgAdd.close(); renderResto(); renderClient(); renderHow();
+  toast('Réservation enregistrée · ' + n + ' pers. à ' + hfr(r.time) + ' · les places en ligne sont mises à jour');
+});
+
+/* Réglages */
+var dlgSet = $('#dlgSet');
+var DEF = { midi: ['12:00','14:00'], soir: ['19:30','22:00'] };
+function fermHtml(){
+  var f = S.settings.fermetures;
+  $('#sFerm').innerHTML = f.length ? f.map(function(d){ return '<button type="button" data-unf="' + d + '" title="Rouvrir">' + longDate(d) + ' ×</button>'; }).join('') : '<span class="small">Aucune.</span>';
+}
+$('#rSet').addEventListener('click', function(){
+  var st = S.settings;
+  $('#sCapSlot').value = st.capSlot; $('#sCapMidi').value = st.capMidi; $('#sCapSoir').value = st.capSoir;
+  $('#sPas').value = st.pas; $('#sManuel').value = st.manuel; $('#sDelai').value = st.delai; $('#sHorizon').value = st.horizon;
+  $('#sJours').innerHTML = [1,2,3,4,5,6,0].map(function(d){
+    var j = st.jours[d] || {};
+    function cell(s){
+      var on = !!j[s], v = j[s] || DEF[s];
+      return '<td><div class="cell"><label class="ck"><input type="checkbox" data-d="' + d + '" data-s="' + s + '"' + (on ? ' checked' : '') + '> ' + (s === 'midi' ? 'Midi' : 'Soir') + '</label>' +
+        '<input type="time" step="900" data-d="' + d + '" data-s="' + s + '" data-k="0" value="' + v[0] + '"' + (on ? '' : ' disabled') + ' aria-label="Premier créneau">' +
+        '<input type="time" step="900" data-d="' + d + '" data-s="' + s + '" data-k="1" value="' + v[1] + '"' + (on ? '' : ' disabled') + ' aria-label="Dernier créneau"></div></td>';
+    }
+    return '<tr><th>' + cap1(JOURS[d]) + '</th>' + cell('midi') + cell('soir') + '</tr>';
+  }).join('');
+  fermHtml();
+  dlgSet.showModal();
+});
+$('#sJours').addEventListener('change', function(e){
+  var c = e.target; if (c.type !== 'checkbox') return;
+  $$('#sJours input[type=time][data-d="' + c.dataset.d + '"][data-s="' + c.dataset.s + '"]').forEach(function(i){ i.disabled = !c.checked; });
+});
+$('#sFerm').addEventListener('click', function(e){
+  var b = e.target.closest('[data-unf]'); if (!b) return;
+  var f = S.settings.fermetures; f.splice(f.indexOf(b.dataset.unf), 1); save(); fermHtml(); renderAll();
+});
+$('#setForm').addEventListener('submit', function(e){
+  e.preventDefault();
+  var st = S.settings;
+  function num(id, lo, hi, dflt){ var v = Math.round(Number($(id).value)); return v >= lo && v <= hi ? v : dflt; }
+  st.capSlot = num('#sCapSlot', 1, 200, st.capSlot); st.capMidi = num('#sCapMidi', 1, 500, st.capMidi); st.capSoir = num('#sCapSoir', 1, 500, st.capSoir);
+  st.pas = Number($('#sPas').value); st.manuel = Number($('#sManuel').value); st.delai = Number($('#sDelai').value); st.horizon = Number($('#sHorizon').value);
+  [0,1,2,3,4,5,6].forEach(function(d){
+    ['midi','soir'].forEach(function(s){
+      var on = $('#sJours input[type=checkbox][data-d="' + d + '"][data-s="' + s + '"]').checked;
+      var a = $('#sJours input[data-d="' + d + '"][data-s="' + s + '"][data-k="0"]').value, b = $('#sJours input[data-d="' + d + '"][data-s="' + s + '"][data-k="1"]').value;
+      st.jours[d][s] = on && a && b ? [a, b] : null;
+    });
+  });
+  save(); dlgSet.close(); renderAll(); toast('Réglages enregistrés · le site client est à jour');
+});
+$('#sReset').addEventListener('click', function(){
+  try { localStorage.removeItem(KEY); } catch (e) {}
+  S = fresh(); save(); C = { n: 2, date: null, svc: null, time: null }; RD = iso(today()); dlgSet.close();
+  $('#done').hidden = true; $('#bkForm').hidden = false; $('#bkForm').reset();
+  renderAll(); toast('Démo réinitialisée');
+});
+$$('dialog [data-close]').forEach(function(b){ b.addEventListener('click', function(){ b.closest('dialog').close(); }); });
+$$('dialog').forEach(function(d){ d.addEventListener('click', function(e){ if (e.target === d) d.close(); }); });
+
+/* ---------- Comment ça marche ---------- */
+function renderHow(){
+  var st = S.settings;
+  $('#howRules').innerHTML =
+    '<li><b>' + st.capSlot + ' couverts maximum</b> par créneau de ' + st.pas + ' minutes, pour étaler les arrivées en cuisine.</li>' +
+    '<li><b>' + st.capMidi + ' couverts</b> maximum le midi, <b>' + st.capSoir + '</b> le soir, réservables en ligne.</li>' +
+    '<li>Réservation en ligne jusqu’à <b>' + (st.delai < 60 ? st.delai + ' min' : (st.delai / 60) + ' h') + ' avant</b>, ouverte sur <b>' + st.horizon + ' jours</b>.</li>' +
+    '<li>' + (st.manuel > MAX ? 'Toutes les réservations sont <b>confirmées automatiquement</b>.' : 'À partir de <b>' + st.manuel + ' personnes</b>, la demande attend la validation du restaurant.') + '</li>' +
+    '<li>Plus de ' + MAX + ' personnes : par téléphone uniquement.</li>';
+  $('#howSvcs').innerHTML = '<tr><th>Jour</th><th>Midi</th><th>Soir</th></tr>' + [1,2,3,4,5,6,0].map(function(d){
+    var j = st.jours[d] || {};
+    function f(s){ return j[s] ? hfr(j[s][0]) + ' → ' + hfr(j[s][1]) + ' <span class="small">(' + slotList(j[s], st.pas).length + ' créneaux)</span>' : '<span class="small">—</span>'; }
+    return '<tr><td>' + cap1(JOURS[d]) + '</td><td>' + f('midi') + '</td><td>' + f('soir') + '</td></tr>';
+  }).join('');
+}
+
+/* ---------- Navigation ---------- */
+var VIEWS = { client: 'v-client', restaurant: 'v-resto', fonctionnement: 'v-how' };
+var clearT;
+function show(v){
+  if (!VIEWS[v]) v = 'client';
+  Object.keys(VIEWS).forEach(function(k){ $('#' + VIEWS[k]).hidden = k !== v; });
+  $$('.tabs [data-view]').forEach(function(b){ b.setAttribute('aria-selected', String(b.dataset.view === v)); });
+  if (v === 'restaurant'){
+    renderResto();
+    clearTimeout(clearT);
+    clearT = setTimeout(function(){ S.resas.forEach(function(r){ r.nouveau = false; }); save(); updateBadge(); }, 2500);
+  }
+  if (v === 'client') renderClient();
+  window.scrollTo(0, 0);
+}
+$$('.tabs [data-view]').forEach(function(b){ b.addEventListener('click', function(){ location.hash = b.dataset.view; }); });
+window.addEventListener('hashchange', function(){ show(location.hash.slice(1)); });
+function updateBadge(){ var n = S.resas.filter(function(r){ return r.nouveau; }).length, b = $('#bdg'); b.hidden = !n; b.textContent = n; }
+function renderAll(){ renderClient(); renderResto(); renderHow(); updateBadge(); }
+var tt;
+function toast(m){ var t = $('#toast'); t.textContent = m; t.classList.add('on'); clearTimeout(tt); tt = setTimeout(function(){ t.classList.remove('on'); }, 3800); }
+/* Synchronisation entre deux onglets ouverts sur la démo */
+window.addEventListener('storage', function(e){
+  if (e.key !== KEY) return;
+  var before = S.resas.length; S = load(); renderAll();
+  if (S.resas.length > before) toast('Nouvelle réservation reçue');
+});
+
+S = load(); save();
+renderAll();
+show(location.hash.slice(1));
+})();
+</script>
+</body>
+</html>
