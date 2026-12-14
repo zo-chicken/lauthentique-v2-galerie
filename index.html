@@ -4,8 +4,8 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <style>:root{color-scheme:light;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}*,*::before,*::after{box-sizing:border-box}body{margin:0;font:14px/1.45 system-ui,-apple-system,"Segoe UI",sans-serif}img{max-width:100%}[hidden]{display:none!important}</style>
-<title>L'Authentique · Restaurant à Toulouse · Cuisine française & italienne, viandes 100 % Halal</title>
-<meta name="description" content="L'Authentique, restaurant au 1 Rue Labouche à Toulouse : cuisine française et italienne, pizzas, viandes 100 % Halal. Réservations par téléphone au 05 31 61 16 91.">
+<title>L'Authentique · Restaurant à Toulouse · Cuisine française & italienne</title>
+<meta name="description" content="L'Authentique, restaurant au 1 Rue Labouche à Toulouse : cuisine française et italienne, pizzas. Réservations par téléphone au 05 31 61 16 91.">
 <meta name="claude:viewport-fit-sides" content="cover">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -27,8 +27,8 @@ img{max-width:100%;display:block}
 html{-webkit-text-size-adjust:100%}
 /* Défilement : géré en JS (animation garantie, voir smoothTo) */
 @media (prefers-reduced-motion:reduce){.cue::after{animation:none!important}}
-/* Étalonnage premium commun à toutes les photos (hors logo Halal) */
-img[src^="img/"]:not([src*="halal"]){filter:brightness(.9) contrast(1.08) saturate(.82) sepia(.12)}
+/* Étalonnage premium commun à toutes les photos */
+img[src^="img/"]{filter:brightness(.9) contrast(1.08) saturate(.82) sepia(.12)}
 body{margin:0;background:var(--blanc);color:var(--encre);font-family:var(--f-body);font-weight:400;font-size:16px;line-height:1.65;overflow-x:hidden}
 body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:60;background:var(--blanc)}
 a{color:inherit}
@@ -193,14 +193,6 @@ html.hero-top body::before{background:transparent}
 .maison .txt{display:flex;flex-direction:column;gap:18px;min-width:0}
 .maison h2{font-size:clamp(2rem,4vw,3.2rem)}
 .maison .txt p{color:var(--taupe-fonce);max-width:46ch}
-.maison .halal{border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding-block:14px;font-size:.8rem;letter-spacing:.18em;text-transform:uppercase;color:var(--encre);display:flex;align-items:center;gap:14px}
-/* Macaron Halal (mention générique, pas un logo d'organisme) */
-.halal-mark{display:inline-flex;flex-direction:column;align-items:center;justify-content:center;gap:3px;width:78px;height:78px;flex:none;border:1px solid var(--taupe-fonce);background:var(--blanc);color:var(--encre);text-transform:none;letter-spacing:0}
-.halal-mark .ar{font-family:"Noto Naskh Arabic","Segoe UI","Geeza Pro","Arabic Typesetting","Times New Roman",serif;font-size:1.75rem;line-height:1.05;font-weight:500;letter-spacing:0}
-.halal-mark .lat{font-family:var(--f-body);font-size:.56rem;font-weight:500;letter-spacing:.3em;text-transform:uppercase;margin-right:-.3em;color:var(--taupe-fonce)}
-.halal-mark.sm{width:46px;height:46px;gap:1px}
-.halal-mark.sm .ar{font-size:1.02rem}
-.halal-mark.sm .lat{font-size:.42rem;letter-spacing:.22em;margin-right:-.22em}
 .pz-info{display:flex;align-items:center;gap:20px;padding-block:18px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);margin-bottom:26px}
 .pz-info > div{min-width:0;display:flex;flex-direction:column;gap:5px}
 .pz-info .t{font-size:.78rem;letter-spacing:.2em;text-transform:uppercase;color:var(--encre);font-weight:500}
@@ -323,8 +315,6 @@ html.hero-top body::before{background:transparent}
 footer{border-top:1px solid var(--line)}
 footer .wrap{display:flex;flex-wrap:wrap;gap:10px 32px;justify-content:space-between;align-items:center;padding-block:28px;font-size:.8rem;color:var(--muted)}
 footer .logo{font-size:.9rem;color:var(--encre)}
-/* logo Halal client */
-.halal-mark{border:0!important;background:none!important;padding:0!important;gap:0!important}.halal-mark img{display:block;width:100%;height:100%;object-fit:contain}
 /* contenu repris de l'ancien site : valeurs + réseaux */
 .valeurs{display:grid;margin:26px 0 22px;border-top:1px solid var(--taupe-clair,#D8CEC3)}
 .valeurs>div{display:grid;grid-template-columns:8.5rem minmax(0,1fr);gap:18px;padding:14px 0;border-bottom:1px solid var(--taupe-clair,#D8CEC3);align-items:baseline}
@@ -363,7 +353,7 @@ footer .logo{font-size:.9rem;color:var(--encre)}
     <div class="hwrap hero-in">
       <p class="eyebrow">Restaurant · Toulouse</p>
       <h1>L'<span class="ka">A</span>uthentique</h1>
-      <p class="sub">Cuisine française &amp; italienne,<br> viandes 100&nbsp;%&nbsp;Halal.</p>
+      <p class="sub">Cuisine française &amp; italienne.</p>
       <div class="ctas">
         <a class="btn btn-ivory" href="tel:+33531611691">Réserver par téléphone</a>
         <a class="btn btn-line" href="#carte">Voir la carte</a>
@@ -400,13 +390,12 @@ footer .logo{font-size:.9rem;color:var(--encre)}
       <div class="txt">
         <p class="label">La maison</p>
         <h2 id="maisonTitle">Une table de quartier, tenue avec exigence</h2>
-        <p>Votre restaurant de cuisine traditionnelle française et italienne. Des plats raffinés, cuisinés avec passion par notre chef. Nous certifions l'origine de nos produits, ainsi que de nos viandes, garanties 100 % Halal.</p>
+        <p>Votre restaurant de cuisine traditionnelle française et italienne. Des plats raffinés, cuisinés avec passion par notre chef. Nous certifions l'origine de nos produits, ainsi que de nos viandes.</p>
         <div class="valeurs" aria-label="Nos valeurs">
           <div><h3>La qualité</h3><p>Vos exigences sont les nôtres. Des produits strictement sélectionnés pour une qualité optimale.</p></div>
           <div><h3>Le service</h3><p>Le service n'est pas un vain mot. Toute l'équipe est à votre écoute pour votre entière satisfaction.</p></div>
           <div><h3>L'ambiance</h3><p>Une décoration épurée, une ambiance lounge, le souci du détail pour que tout soit parfait.</p></div>
         </div>
-        <p class="halal"><span class="halal-mark sm" role="img" aria-label="Halal"><img src="img/halal.png" alt=""></span><span>Viandes 100 % Halal · origine certifiée</span></p>
       </div>
       <div class="photos">
         <figure class="m-a"><img src="img/bonsai.jpg" width="1100" height="1956" loading="lazy" alt="Bonsaï dans un pot clair, contre un mur brun"></figure>
@@ -514,7 +503,7 @@ footer .logo{font-size:.9rem;color:var(--encre)}
   <div class="wrap">
     <span class="logo">L'Authentique</span>
     <span>1 Rue Labouche, 31100 Toulouse · <span class="nowrap">05 31 61 16 91</span></span>
-    <span>© 2026 L'Authentique · Viandes 100 % Halal</span>
+    <span>© 2026 L'Authentique</span>
   </div>
 </footer>
 
@@ -550,14 +539,11 @@ footer .logo{font-size:.9rem;color:var(--encre)}
     }
     if (cat.extras) body += '<div class="extras">' + cat.extras.map(dishHTML).join("") + '</div>';
     var sous = cat.taille ? (cat.nouveau ? "Nouveau" : "") : (cat.nouveau ? cat.sous.replace(/^Nouveau\s*·\s*/, "Nouveau · ") : cat.sous);
-    var info = (cat.halal || cat.taille) ? '<div class="pz-info">' + (cat.halal ? halalMark("") : "") +
+    var info = cat.taille ? '<div class="pz-info">' +
       '<div><p class="t">' + cat.sous + '</p>' + (cat.legende ? '<p class="l">' + cat.legende + '</p>' : "") +
-      (cat.halal ? '<p class="l">Viandes et charcuteries 100 % Halal</p>' : "") + '</div></div>' : "";
+      '</div></div>' : "";
     return '<section class="cat" id="cat-' + cat.id + '" aria-labelledby="h-' + cat.id + '">' +
       '<header class="cat-h">' + (sous ? '<p>' + sous + '</p>' : "") + '<h3 id="h-' + cat.id + '">' + cat.titre + '</h3></header>' + info + body + '</section>';
-  }
-  function halalMark(cls){
-    return '<span class="halal-mark' + (cls ? " " + cls : "") + '" role="img" aria-label="Halal"><img src="img/halal.png" alt=""></span>';
   }
   $("#carteBody").innerHTML = C.map(catHTML).join("");
   $("#catnav").innerHTML = C.map(function(c){ return '<a href="#cat-' + c.id + '" data-cat="' + c.id + '">' + c.titre + (c.nouveau ? '<span class="new">Nouveau</span>' : "") + '</a>'; }).join("");

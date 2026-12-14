@@ -8,7 +8,6 @@ window.RESTO = {
   ville: "Toulouse",
   tel: "05 31 61 16 91",
   telHref: "+33531611691",
-  halal: "Viandes 100 % Halal, origine certifiée",
   pain: "1re panière de pain offerte · 2e panière : 1,50 €",
   horaires: [
     { jours: "Lundi", services: ["12:00–14:30", "19:30–22:30"] },
@@ -77,7 +76,6 @@ window.CARTE = [
   {
     id: "pizzas", titre: "Pizzas", sous: "Toutes nos pizzas font 31 cm", nouveau: true,
     taille: "31 cm",
-    halal: true,
     legende: "FDL : mozzarella Fior di Latte (fleur de lait)",
     groupes: [
       {
