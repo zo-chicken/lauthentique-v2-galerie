@@ -11,21 +11,21 @@ window.RESTO = {
   halal: "Viandes 100 % Halal, origine certifiée",
   pain: "1re panière de pain offerte · 2e panière : 1,50 €",
   horaires: [
-    { jours: "Lundi", services: [] },
-    { jours: "Mardi", services: ["12:00–14:00", "19:30–22:30"] },
-    { jours: "Mercredi", services: ["12:00–14:00", "19:30–22:30"] },
-    { jours: "Jeudi", services: ["12:00–14:00", "19:30–22:30"] },
+    { jours: "Lundi", services: ["12:00–14:30", "19:30–22:30"] },
+    { jours: "Mardi", services: ["12:00–14:30", "19:30–22:30"] },
+    { jours: "Mercredi", services: ["12:00–14:30", "19:30–22:30"] },
+    { jours: "Jeudi", services: ["12:00–14:30", "19:30–22:30"] },
     { jours: "Vendredi", services: ["19:30–00:00"] },
     { jours: "Samedi", services: ["19:30–00:00"] },
-    { jours: "Dimanche", services: ["19:30–22:30"] }
+    { jours: "Dimanche", services: [] }
   ],
   /* index JS getDay() : 0 = dimanche */
   creneaux: {
-    0: [["19:30", "22:00"]],
-    1: [],
-    2: [["12:00", "13:30"], ["19:30", "22:00"]],
-    3: [["12:00", "13:30"], ["19:30", "22:00"]],
-    4: [["12:00", "13:30"], ["19:30", "22:00"]],
+    0: [],
+    1: [["12:00", "14:00"], ["19:30", "22:00"]],
+    2: [["12:00", "14:00"], ["19:30", "22:00"]],
+    3: [["12:00", "14:00"], ["19:30", "22:00"]],
+    4: [["12:00", "14:00"], ["19:30", "22:00"]],
     5: [["19:30", "23:15"]],
     6: [["19:30", "23:15"]]
   },
