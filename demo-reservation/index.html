@@ -64,12 +64,13 @@ p{margin:0}
 a[href^="tel:"]{white-space:nowrap}
 .intro .small{margin-top:18px}
 @media (max-width:900px){
-  .client{grid-template-columns:1fr;gap:26px}
+  .client{grid-template-columns:minmax(0,1fr);gap:26px}
   .intro{position:static}
   .facts{margin-top:20px}
   .facts li{grid-template-columns:110px 1fr}
 }
-.card{background:var(--blanc);border:1px solid var(--line)}
+.card{background:var(--blanc);border:1px solid var(--line);min-width:0}
+.card form,.step{min-width:0}
 .step{padding:24px 26px;border-bottom:1px solid var(--line)}
 .step h2{font-size:1.4rem;display:flex;gap:12px;align-items:baseline;margin-bottom:16px}
 .num{font-family:var(--f-body);font-size:.7rem;letter-spacing:.2em;color:var(--taupe);font-weight:500}
@@ -110,7 +111,7 @@ a[href^="tel:"]{white-space:nowrap}
 .sum{padding:22px 26px;background:var(--lin);display:flex;flex-wrap:wrap;gap:14px;align-items:center;justify-content:space-between;position:sticky;bottom:0}
 .sum p{font-size:.95rem}
 .sum .btn{min-width:250px}
-@media (max-width:640px){.sum{padding:16px}.sum .btn{width:100%;min-width:0}}
+@media (max-width:640px){.sum{padding:16px;position:static}.sum .btn{width:100%;min-width:0}}
 .err{color:var(--err);font-size:.86rem;width:100%}
 .err:empty{display:none}
 .legal{font-size:.76rem;color:var(--muted);margin-top:14px}
