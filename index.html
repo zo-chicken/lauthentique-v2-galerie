@@ -104,9 +104,8 @@ html.hero-top body::before{background:transparent}
 /* Cadrages (photos portrait 1100×1956) — desktop / paysage */
 .s-1{object-position:50% 50%}
 .s-2{object-position:50% 6%}
-.s-3{object-position:50% 40%}
 /* écrans portrait : la photo est vue presque en entier, on recentre horizontalement */
-@media (max-aspect-ratio:3/4){.s-1{object-position:42% 50%}.s-2{object-position:40% 50%}.s-3{object-position:48% 50%}}
+@media (max-aspect-ratio:3/4){.s-1{object-position:42% 50%}.s-2{object-position:40% 50%}}
 /* Voile : assombrissement global + dégradé haut/bas + vignettage + grain fin */
 .veil{position:absolute;inset:0;z-index:-1;background:
   radial-gradient(ellipse 120% 90% at 50% 45%,rgba(14,11,9,0) 40%,rgba(14,11,9,.55) 100%),
@@ -120,6 +119,7 @@ html.hero-top body::before{background:transparent}
 .eyebrow{display:flex;align-items:center;gap:14px;font-size:.72rem;letter-spacing:.34em;text-transform:uppercase;font-weight:500;color:rgba(251,248,244,.86)}
 .eyebrow::before,.eyebrow::after{content:"";width:28px;height:1px;background:rgba(251,248,244,.55)}
 .hero h1{font-size:clamp(2.5rem,11.5vw,7.4rem);line-height:1;letter-spacing:.01em;white-space:nowrap;color:var(--ivoire);text-shadow:0 1px 24px rgba(22,18,15,.35)}
+.hero h1 .ka{margin-left:.07em}
 .hero .sub{font-size:clamp(1rem,1.5vw,1.14rem);max-width:40ch;color:rgba(251,248,244,.9);font-weight:300;letter-spacing:.02em}
 .ctas{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:clamp(4px,1vw,10px)}
 .btn-ivory{background:var(--ivoire);border-color:var(--ivoire);color:var(--encre)}
@@ -356,14 +356,13 @@ footer .logo{font-size:.9rem;color:var(--encre)}
     <figure class="slides" id="slides">
       <img class="s-1 first" src="img/suspensions.jpg" width="1100" height="1956" fetchpriority="high" alt="Suspensions en verre ambré sous le plafond en lattes de chêne">
       <img class="s-2" src="img/etagere-bois.jpg" width="1100" height="1956" alt="Claustra en chêne, vases en céramique et spots">
-      <img class="s-3" src="img/bonsai.jpg" width="1100" height="1956" alt="Bonsaï taillé dans un pot clair, contre un mur brun">
     </figure>
     <div class="veil" aria-hidden="true"></div>
     <div class="frame" aria-hidden="true"></div>
 
     <div class="hwrap hero-in">
       <p class="eyebrow">Restaurant · Toulouse</p>
-      <h1>L'Authentique</h1>
+      <h1>L'<span class="ka">A</span>uthentique</h1>
       <p class="sub">Cuisine française &amp; italienne,<br> viandes 100&nbsp;%&nbsp;Halal.</p>
       <div class="ctas">
         <a class="btn btn-ivory" href="tel:+33531611691">Réserver par téléphone</a>
@@ -375,9 +374,8 @@ footer .logo{font-size:.9rem;color:var(--encre)}
     <div class="hwrap hero-foot">
       <p class="f-l">1 Rue Labouche · 31100 Toulouse</p>
       <div class="dots" id="dots" role="group" aria-label="Choisir la photo">
-        <button type="button" aria-label="Photo 1 sur 3 : les suspensions" aria-current="true"></button>
-        <button type="button" aria-label="Photo 2 sur 3 : le claustra en chêne" aria-current="false"></button>
-        <button type="button" aria-label="Photo 3 sur 3 : le bonsaï" aria-current="false"></button>
+        <button type="button" aria-label="Photo 1 sur 2 : les suspensions" aria-current="true"></button>
+        <button type="button" aria-label="Photo 2 sur 2 : le claustra en chêne" aria-current="false"></button>
       </div>
       <p class="f-r"><span class="status" id="status">Ouvert du lundi au samedi</span><span class="sep"> · </span><span class="tel">05 31 61 16 91</span></p>
     </div>

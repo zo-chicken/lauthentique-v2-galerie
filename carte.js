@@ -41,7 +41,7 @@ window.CARTE = [
       { id: "foiegras", nom: "Foie gras mi-cuit maison", desc: "Confiture de figues maison, jeunes pousses d'épinard et mesclun.", prix: 22.90, tags: ["Fait maison"] },
       { id: "carpaccio", nom: "Carpaccio de bœuf", desc: "Pesto maison, tomates cerises, oignons frits, copeaux de parmesan, balsamique.", prix: 20.00, options: [{ nom: "Burrata crémeuse", prix: 7.00 }] },
       { id: "burrata", nom: "Burrata méditerranéenne", desc: "Pesto maison, tomates, olives grecques, oignons frits, noix concassées.", prix: 17.90 },
-      { id: "crevettes", nom: "Crevettes & guacamole", desc: "Crevettes croustillantes, guacamole citron vert-coriandre, sauce cocktail maison.", prix: 17.30, petit: { nom: "Format léger", prix: 12.90 } },
+      { id: "crevettes", nom: "Crevettes & guacamole", desc: "Crevettes, guacamole citron vert-coriandre, sauce cocktail maison.", prix: 17.30, petit: { nom: "Format léger", prix: 12.90 } },
       { id: "cesar", nom: "César Palace, la vraie", desc: "Romaine, poulet émincé, œuf, tomates cerises, parmesan, croûtons et sauce César maison.", prix: 17.30, petit: { nom: "Format léger", prix: 12.90 } }
     ]
   },
