@@ -10,7 +10,6 @@
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Gilda+Display&family=Jost:wght@300;400;500;600&display=swap">
-<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Noto+Naskh+Arabic:wght@500&text=%D8%AD%D9%84%D8%A7%D9%84&display=swap">
 <style>
 /* Layout : galerie éditoriale — texte à gauche, photos en accrochage asymétrique à droite ; la carte en index latéral + liste. Thème clair unique, assumé. */
 :root{
@@ -212,10 +211,17 @@ html.hero-top body::before{background:transparent}
 .carte-head{padding-block:clamp(48px,7vw,96px) 32px;display:flex;flex-direction:column;gap:14px}
 .carte-head h2{font-size:clamp(2.4rem,5vw,4rem)}
 .carte-head p{color:var(--taupe-fonce);max-width:52ch}
-.bread{border:1px solid var(--encre);display:grid;grid-template-columns:minmax(0,1fr);gap:20px 32px;align-items:center;padding:clamp(20px,3vw,32px);margin-bottom:clamp(40px,5vw,64px);background:var(--blanc)}
-.bread h3{font-size:clamp(1.5rem,2.6vw,2rem)}
-.bread p{color:var(--taupe-fonce);margin-top:6px}
-.bread p b{color:var(--encre);font-weight:500}
+/* Panière de pain : empilé sur téléphone, prix sur une ligne dès la tablette, deux colonnes sur PC */
+.bread{display:grid;grid-template-columns:minmax(0,1fr);gap:18px;padding:24px 20px;margin-bottom:clamp(40px,5vw,64px);border:1px solid var(--encre);background:var(--ivoire)}
+.bread h3{font-size:clamp(1.65rem,3vw,2.3rem);margin-top:8px}
+.bread sup{font-size:.62em;line-height:0}
+.bread-d{border-top:1px solid var(--taupe-clair);padding-top:18px}
+.bread-p{display:flex;flex-direction:column;gap:6px;font-size:1.12rem;line-height:1.4;color:var(--encre)}
+.bread-p b{font-weight:600}
+.bread-p .sep{display:none;color:var(--taupe)}
+.bread-n{margin-top:12px;max-width:60ch;font-size:.95rem;line-height:1.6;color:var(--taupe-fonce)}
+@media (min-width:600px){.bread{padding:32px}.bread-p{flex-flow:row wrap;gap:4px 12px}.bread-p span{white-space:nowrap}.bread-p .sep{display:inline}}
+@media (min-width:960px){.bread{grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:48px;align-items:center;padding:40px 48px}.bread-d{border-top:0;border-left:1px solid var(--taupe-clair);padding:4px 0 4px 48px}.bread-p{font-size:1.2rem}}
 .carte-grid{display:grid;grid-template-columns:200px minmax(0,1fr);gap:clamp(32px,5vw,80px);padding-bottom:clamp(56px,7vw,96px)}
 .catnav{position:sticky;top:calc(env(safe-area-inset-top,0px) + var(--hdr) + 28px);align-self:start;display:flex;flex-direction:column;border-left:1px solid var(--line)}
 .catnav a{text-decoration:none;font-size:.78rem;letter-spacing:.16em;text-transform:uppercase;color:var(--taupe);padding:9px 0 9px 18px;margin-left:-1px;border-left:1px solid transparent;line-height:1.4}
@@ -412,10 +418,13 @@ footer .logo{font-size:.9rem;color:var(--encre)}
         <p>Cuisine française et italienne, préparée en cuisine chaque jour.</p>
       </div>
       <div class="bread" role="note" aria-labelledby="breadTitle">
-        <div>
+        <div class="bread-t">
           <p class="label">Avec votre repas</p>
           <h3 id="breadTitle">La panière de pain</h3>
-          <p>1<sup>re</sup> panière offerte · <b class="nowrap">2<sup>e</sup> panière : 1,50 €</b></p>
+        </div>
+        <div class="bread-d">
+          <p class="bread-p"><span>1<sup>re</sup> panière offerte</span><span class="sep" aria-hidden="true">·</span><span>Panière supplémentaire&nbsp;: <b>1,50&nbsp;€</b></span></p>
+          <p class="bread-n">Pour limiter le gaspillage et face à la hausse des prix, le pain n'est plus servi à volonté. Merci de votre compréhension.</p>
         </div>
       </div>
       <div class="carte-grid">
@@ -516,14 +525,14 @@ footer .logo{font-size:.9rem;color:var(--encre)}
   /* ---------- rendu de la carte ---------- */
   function dishHTML(it){
     var longP = it.prixTexte && it.prixTexte.length > 16;
-    var price = longP ? "dès " + euro(it.prix) : (it.prixTexte || euro(it.prix));
+    var price = longP ? "dès " + euro(it.prix) : (it.prixTexte || (it.prix == null ? "" : euro(it.prix)));
     var tags = (it.tags || []).map(function(t){ return '<span class="tag">' + t + '</span>'; }).join("");
     var note = (longP ? '<span class="note">' + it.prixTexte + '</span>' : "") + (it.note ? '<span class="note">' + it.note + '</span>' : "");
     if (it.petit) note += '<span class="note">' + it.petit.nom + ' <span class="nowrap">' + euro(it.petit.prix) + '</span></span>';
     if (it.options) note += it.options.map(function(o){ return '<span class="note">Option ' + o.nom.toLowerCase() + ' <span class="nowrap">+' + euro(o.prix) + '</span></span>'; }).join("");
     var foot = tags + note;
     return '<article class="dish">' +
-      '<div class="dish-top"><h4>' + it.nom + '</h4><span class="leader" aria-hidden="true"></span><span class="price">' + price + '</span></div>' +
+      '<div class="dish-top"><h4>' + it.nom + '</h4>' + (price ? '<span class="leader" aria-hidden="true"></span><span class="price">' + price + '</span>' : "") + '</div>' +
       (it.desc ? '<p class="desc">' + it.desc + '</p>' : "") +
       (foot ? '<div class="dish-foot">' + foot + '</div>' : "") +
       '</article>';

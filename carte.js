@@ -8,7 +8,7 @@ window.RESTO = {
   ville: "Toulouse",
   tel: "05 31 61 16 91",
   telHref: "+33531611691",
-  pain: "1re panière de pain offerte · 2e panière : 1,50 €",
+  pain: "1re panière offerte · Panière supplémentaire : 1,50 €",
   horaires: [
     { jours: "Lundi", services: ["12:00–14:30", "19:30–22:30"] },
     { jours: "Mardi", services: ["12:00–14:30", "19:30–22:30"] },
@@ -125,8 +125,6 @@ window.CARTE = [
   {
     id: "glaces", titre: "Coupes glacées", sous: "Glaces & sorbets",
     items: [
-      { id: "choco-liegeois", nom: "Chocolat liégeois", desc: "Chocolat, vanille de Madagascar, sauce chocolat, chantilly.", prix: 7.90 },
-      { id: "cafe-liegeois", nom: "Café liégeois", desc: "Café arabica, vanille, sauce café, chantilly.", prix: 7.90 },
       { id: "boules", nom: "Composez votre coupe", desc: "Vanille, fraise, chocolat, café · Sorbets framboise, passion, citron.", prix: 2.00, prixTexte: "1 boule 2,00 € · 2 boules 3,80 € · 3 boules 5,70 €", note: "Chantilly +0,50 €" },
       { id: "smarties", nom: "Smarties folies (enfant)", desc: "Glace, Smarties et bonbons.", prix: 2.90 }
     ]
@@ -153,9 +151,10 @@ window.CARTE = [
       { id: "pellegrino", nom: "San Pellegrino", desc: "50 cl · 1 L", prix: 4.00, prixTexte: "4,00 € · 4,70 €" },
       { id: "perrier", nom: "Perrier", desc: "", prix: 4.00 },
       { id: "sirop", nom: "Sirop à l'eau", desc: "Menthe, fraise, grenadine, pêche, citron.", prix: 2.00 },
-      { id: "expresso", nom: "Expresso · allongé", desc: "", prix: 2.00, prixTexte: "2,00 € · 2,90 €" },
-      { id: "cappuccino", nom: "Cappuccino", desc: "", prix: 3.70 },
-      { id: "the", nom: "Thés", desc: "Thé vert, verveine.", prix: 2.90 }
+      { id: "cafe", nom: "Café", desc: "", prix: 2.00 },
+      { id: "allonge", nom: "Café allongé", desc: "", prix: 2.90 },
+      { id: "cafecreme", nom: "Café crème", desc: "", prix: null },
+      { id: "deca", nom: "Décaféiné", desc: "", prix: null }
     ]
   }
 ];
