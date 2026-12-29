@@ -267,12 +267,10 @@ html.hero-top body::before{background:transparent}
 .assiette-head p:last-child{color:var(--taupe-fonce)}
 .assiette-grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:6px}
 .assiette-grid figure{margin:0;aspect-ratio:1/1;overflow:hidden;background:var(--lin);min-width:0}
-.assiette-grid figure:first-child{grid-column:span 2;aspect-ratio:4/3}
 .assiette-grid img{width:100%;height:100%;object-fit:cover;transition:transform 1.1s cubic-bezier(.22,.61,.36,1)}
-@media (min-width:640px){
-  .assiette-grid{grid-template-columns:repeat(3,minmax(0,1fr));gap:8px}
-  .assiette-grid figure:first-child{grid-column:auto;aspect-ratio:1/1}
-}
+/* 8 photos : 2 colonnes, puis 4 sur PC (jamais de case vide) */
+@media (min-width:600px){.assiette-grid{gap:8px}}
+@media (min-width:900px){.assiette-grid{grid-template-columns:repeat(4,minmax(0,1fr))}}
 @media (min-width:1024px){.assiette-grid{gap:10px;max-width:1320px}}
 @media (hover:hover) and (min-width:1024px){.assiette-grid figure:hover img{transform:scale(1.035)}}
 /* Apparition douce des photos au défilement (désactivée si mouvement réduit) */
@@ -445,7 +443,6 @@ footer .logo{font-size:.9rem;color:var(--encre)}
         <figure><img src="img/galerie/gambas-risotto.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Gambas grillées en persillade sur un risotto crémeux"></figure>
         <figure><img src="img/galerie/entrecote-brie.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Entrecôte nappée de brie fondu et ciboulette, frites maison et sauce"></figure>
         <figure><img src="img/galerie/souris-agneau.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Souris d'agneau confite et laquée, pommes de terre persillées"></figure>
-        <figure><img src="img/galerie/carpaccio-burrata.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Carpaccio de bœuf, burrata, pesto, tomates cerises et olives"></figure>
         <figure><img src="img/galerie/mi-cuit-chocolat.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Mi-cuit au chocolat au cœur coulant, crème vanille et pensée"></figure>
         <figure><img src="img/galerie/salade-perigourdine.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Salade périgourdine : gésiers, magret séché, toast et tuile noire"></figure>
         <figure><img src="img/galerie/foie-gras.jpg" width="960" height="960" loading="lazy" decoding="async" alt="Foie gras mi-cuit maison, confiture de figues, toasts et mesclun"></figure>
@@ -710,9 +707,9 @@ footer .logo{font-size:.9rem;color:var(--encre)}
     var io = new IntersectionObserver(function(entries){
       entries.forEach(function(e){
         if (!e.isIntersecting) return;
-        var cols = window.innerWidth >= 640 ? 3 : 2;
+        var cols = window.innerWidth >= 900 ? 4 : 2;
         var i = Array.prototype.indexOf.call(figs, e.target);
-        var col = window.innerWidth >= 640 ? i % cols : (i === 0 ? 0 : (i - 1) % cols);
+        var col = i % cols;
         e.target.style.setProperty("--d", (col * 0.12) + "s");
         e.target.classList.add("in");
         io.unobserve(e.target);
