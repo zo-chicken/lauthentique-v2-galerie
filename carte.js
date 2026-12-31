@@ -122,13 +122,6 @@ window.CARTE = [
     ]
   },
   {
-    id: "glaces", titre: "Coupes glacées", sous: "Glaces & sorbets",
-    items: [
-      { id: "boules", nom: "Composez votre coupe", desc: "Vanille, fraise, chocolat, café · Sorbets framboise, passion, citron.", prix: 2.00, prixTexte: "1 boule 2,00 € · 2 boules 3,80 € · 3 boules 5,70 €", note: "Chantilly +0,50 €" },
-      { id: "smarties", nom: "Smarties folies (enfant)", desc: "Glace, Smarties et bonbons.", prix: 2.90 }
-    ]
-  },
-  {
     id: "cocktails", titre: "Cocktails sans alcool", sous: "Créations maison",
     items: [
       { id: "baker", nom: "Joséphine Baker", desc: "Mangue, ananas, crème de coco.", prix: 8.90, tags: ["Signature"] },
@@ -152,8 +145,8 @@ window.CARTE = [
       { id: "sirop", nom: "Sirop à l'eau", desc: "Menthe, fraise, grenadine, pêche, citron.", prix: 2.00 },
       { id: "cafe", nom: "Café", desc: "", prix: 2.00 },
       { id: "allonge", nom: "Café allongé", desc: "", prix: 2.90 },
-      { id: "cafecreme", nom: "Café crème", desc: "", prix: null },
-      { id: "deca", nom: "Décaféiné", desc: "", prix: null }
+      { id: "cafecreme", nom: "Café crème", desc: "", prix: 3.20 },
+      { id: "deca", nom: "Décaféiné", desc: "", prix: 2.00 }
     ]
   }
 ];
