@@ -36,29 +36,29 @@ window.CARTE = [
     id: "entrees", titre: "Entrées", sous: "Pour commencer",
     items: [
       { id: "camembert", nom: "Camembert rôti aux figues", desc: "Rôti au four en terrine, confiture de figues maison, salade fraîche, baguette croustillante.", prix: 16.90, tags: ["Fait maison"] },
-      { id: "perigourdine", nom: "Salade périgourdine", desc: "Gésiers confits, foie gras mi-cuit, magret séché, mesclun, toasts grillés, vinaigrette maison.", prix: 22.70, tags: ["Signature"] },
-      { id: "foiegras", nom: "Foie gras mi-cuit maison", desc: "Confiture de figues maison, jeunes pousses d'épinard et mesclun.", prix: 22.90, tags: ["Fait maison"] },
-      { id: "burrata", nom: "Burrata méditerranéenne", desc: "Pesto maison, tomates, olives grecques, oignons frits, noix concassées.", prix: 17.90 },
+      { id: "perigourdine", nom: "Salade périgourdine", desc: "Gésiers confits, foie gras mi-cuit, magret séché, mesclun, toasts grillés, vinaigrette maison.", prix: 23.50, tags: ["Signature"] },
+      { id: "foiegras", nom: "Foie gras mi-cuit maison", desc: "Confiture de figues maison, jeunes pousses d'épinard et mesclun.", prix: 23.60, tags: ["Fait maison"] },
+      { id: "burrata", nom: "Burrata méditerranéenne", desc: "Pesto maison, tomates, olives grecques, oignons frits, noix concassées.", prix: 18.30 },
       { id: "crevettes", nom: "Crevettes & guacamole", desc: "Crevettes, guacamole citron vert-coriandre, sauce cocktail maison.", prix: 17.30, petit: { nom: "Format léger", prix: 12.90 } },
-      { id: "cesar", nom: "César Palace, la vraie", desc: "Romaine, poulet émincé, œuf, tomates cerises, parmesan, croûtons et sauce César maison.", prix: 17.30, petit: { nom: "Format léger", prix: 12.90 } }
+      { id: "cesar", nom: "César Palace, la vraie", desc: "Romaine, poulet émincé, œuf, tomates cerises, parmesan, croûtons et sauce César maison.", prix: 17.90, petit: { nom: "Format léger", prix: 12.90 } }
     ]
   },
   {
     id: "plats", titre: "Plats", sous: "Viandes, volailles & mer",
     items: [
-      { id: "rossini", nom: "Tournedos façon Rossini", desc: "Filet de bœuf grillé, foie gras poêlé, sauce maison, frites maison.", prix: 32.10, tags: ["Quantité limitée", "Signature"] },
-      { id: "filet", nom: "Filet de bœuf", desc: "Grillé, frites maison. Sauce au choix : poivre vert, bleu ou champignons.", prix: 28.50, tags: ["Quantité limitée"] },
-      { id: "entrecote-brie", nom: "Entrecôte au brie", desc: "Entrecôte grillée, fondue de brie, frites maison, sauce au choix.", prix: 29.30 },
-      { id: "entrecote", nom: "L'éternelle entrecôte", desc: "Entrecôte grillée, frites maison. Sauce bleu, poivre ou champignons.", prix: 25.90 },
-      { id: "fauxfilet", nom: "Faux-filet de bœuf", desc: "Grillé à point, frites maison, sauce au choix.", prix: 20.90 },
-      { id: "magret", nom: "Magret de canard", desc: "Pommes de terre persillées à l'ail, sauce miel-romarin maison.", prix: 27.90, tags: ["Selon arrivage"] },
-      { id: "agneau", nom: "Souris d'agneau confite", desc: "Cuisson lente, pommes de terre persillées, sauce miel-romarin.", prix: 26.90, tags: ["Quantité limitée"] },
+      { id: "rossini", nom: "Tournedos façon Rossini", desc: "Filet de bœuf grillé, foie gras poêlé, sauce maison, frites maison.", prix: 33.10, tags: ["Quantité limitée", "Signature"] },
+      { id: "filet", nom: "Filet de bœuf", desc: "Grillé, frites maison. Sauce au choix : poivre vert, bleu ou champignons.", prix: 29.90, tags: ["Quantité limitée"] },
+      { id: "entrecote-brie", nom: "Entrecôte au brie", desc: "Entrecôte grillée, fondue de brie, frites maison, sauce au choix.", prix: 29.80 },
+      { id: "entrecote", nom: "L'éternelle entrecôte", desc: "Entrecôte grillée, frites maison. Sauce bleu, poivre ou champignons.", prix: 26.80 },
+      { id: "fauxfilet", nom: "Faux-filet de bœuf", desc: "Grillé à point, frites maison, sauce au choix.", prix: 22.10 },
+      { id: "magret", nom: "Magret de canard", desc: "Pommes de terre persillées à l'ail, sauce miel-romarin maison.", prix: 28.40, tags: ["Selon arrivage"] },
+      { id: "agneau", nom: "Souris d'agneau confite", desc: "Cuisson lente, pommes de terre persillées, sauce miel-romarin.", prix: 27.90, tags: ["Quantité limitée"] },
       { id: "burger", nom: "Le Chef's burger", desc: "Bœuf effiloché basse température, crudités marinées, poutine maison.", prix: 20.90 },
       { id: "ballotine", nom: "Ballotine de poulet aux champignons", desc: "Farcie aux champignons, risotto crémeux, sauce maison.", prix: 22.10 },
-      { id: "gratine", nom: "Escalope de poulet gratinée", desc: "Bacon de dinde, mozzarella, sauce du chef, pommes de terre persillées.", prix: 23.10 },
-      { id: "forestiere", nom: "Escalope de poulet forestière", desc: "Sauce forestière aux champignons de Paris frais.", prix: 20.90 },
-      { id: "gambas", nom: "Gambas persillées & risotto", desc: "Gambas grillées, risotto crémeux au parmesan, sauce bisque.", prix: 25.90 },
-      { id: "poisson", nom: "Poisson du jour", desc: "Pêche du jour, poêlée de légumes, sauce au pistou.", prix: 23.10, tags: ["Selon arrivage"] }
+      { id: "gratine", nom: "Escalope de poulet gratinée", desc: "Bacon de dinde, mozzarella, sauce du chef, pommes de terre persillées.", prix: 23.90 },
+      { id: "forestiere", nom: "Escalope de poulet forestière", desc: "Sauce forestière aux champignons de Paris frais.", prix: 21.90 },
+      { id: "gambas", nom: "Gambas persillées & risotto", desc: "Gambas grillées, risotto crémeux au parmesan, sauce bisque.", prix: 26.50 },
+      { id: "poisson", nom: "Poisson du jour", desc: "Pêche du jour, poêlée de légumes, sauce au pistou.", prix: 23.90, tags: ["Selon arrivage"] }
     ],
     extras: [
       { nom: "Supplément accompagnement", desc: "Frites maison, risotto, pommes persillées, légumes, fondue de brie", prix: 3.50 },
@@ -68,8 +68,8 @@ window.CARTE = [
   {
     id: "pates", titre: "Pâtes fraîches", sous: "Tagliatelles maison",
     items: [
-      { id: "tagliasaumon", nom: "Tagliatelles au saumon", desc: "Saumon fumé, pesto, citron frais, crème légère.", prix: 19.30 },
-      { id: "tagliapoulet", nom: "Tagliatelles au poulet", desc: "Poulet émincé, champignons sautés, sauce crémeuse.", prix: 19.30 }
+      { id: "tagliasaumon", nom: "Tagliatelles au saumon", desc: "Saumon fumé, pesto, citron frais, crème légère.", prix: 19.90 },
+      { id: "tagliapoulet", nom: "Tagliatelles au poulet", desc: "Poulet émincé, champignons sautés, sauce crémeuse.", prix: 19.70 }
     ]
   },
   {
