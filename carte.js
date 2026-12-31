@@ -108,8 +108,8 @@ window.CARTE = [
   },
   {
     id: "enfant", titre: "Menu enfant", sous: "13,00 €",
-    menu: { prix: 13.00, lignes: ["Steak frites ou escalope de poulet panée frites", "1 boule de glace", "1 boisson multifruits"] },
-    items: [ { id: "menuenfant", nom: "Menu enfant", desc: "Steak frites ou escalope panée frites · 1 boule de glace · 1 boisson multifruits.", prix: 13.00 } ]
+    menu: { prix: 13.00, lignes: ["Pizza bambino (Margherita) ou escalope de poulet panée frites", "1 boule de glace", "1 boisson multifruits"] },
+    items: [ { id: "menuenfant", nom: "Menu enfant", desc: "Pizza bambino (Margherita) ou escalope panée frites · 1 boule de glace · 1 boisson multifruits.", prix: 13.00 } ]
   },
   {
     id: "desserts", titre: "Desserts", sous: "Faits maison",
